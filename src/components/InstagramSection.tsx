@@ -14,8 +14,8 @@ export function InstagramEmbed({ code, className = "" }: { code: string; classNa
   );
 }
 
-/** Kurum ana sayfasındaki Instagram şeridi: en güncel paylaşımlar yatay kaydırmalı */
-export default function InstagramSection({ locale, count = 8 }: { locale: string; count?: number }) {
+/** Kurum ana sayfasındaki Instagram şeridi: en güncel paylaşımlar, taşmayan duyarlı ızgara */
+export default function InstagramSection({ locale, count = 6 }: { locale: string; count?: number }) {
   const en = locale === "en";
   return (
     <section className="py-20 lg:py-24 bg-[#f8fafc] w-full overflow-hidden">
@@ -40,13 +40,23 @@ export default function InstagramSection({ locale, count = 8 }: { locale: string
             </Link>
           </div>
         </div>
-      </div>
-      <div className="flex gap-5 overflow-x-auto snap-x snap-mandatory px-6 lg:px-[max(1.5rem,calc((100vw-1300px)/2+1.5rem))] pb-4 [scrollbar-width:thin]">
-        {INSTAGRAM_POSTS.slice(0, count).map((code) => (
-          <div key={code} className="snap-start shrink-0 w-[300px] sm:w-[330px] rounded-[24px] overflow-hidden bg-white shadow-lg border border-gray-100">
-            <InstagramEmbed code={code} className="h-[520px]" />
-          </div>
-        ))}
+        {/*
+          Konteyner içinde ızgara (taşma yok):
+          mobil 1 sütun / 2 paylaşım · tablet 2 sütun / 4 paylaşım · masaüstü 3 sütun / 6 paylaşım
+        */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          {INSTAGRAM_POSTS.slice(0, count).map((code, i) => (
+            <div
+              key={code}
+              className={`w-full max-w-[460px] mx-auto rounded-[24px] overflow-hidden bg-white shadow-lg border border-gray-100 ${
+                i >= 4 ? "hidden lg:block" : i >= 2 ? "hidden md:block" : ""
+              }`}
+            >
+              {/* Instagram gömmesi genişliğe göre uzar; 5:8 oran başlık, görsel ve alt satırı kesmeden sığdırır */}
+              <InstagramEmbed code={code} className="aspect-[5/8]" />
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

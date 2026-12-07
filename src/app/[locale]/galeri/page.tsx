@@ -54,7 +54,7 @@ export default function GalleryPage() {
                 allowTransparency={true}
                 frameBorder={0}
                 scrolling="no"
-                className="w-full h-[450px] sm:h-[550px] md:h-[600px] max-w-full"
+                className="w-full aspect-[5/8] max-w-full"
                 style={{ background: 'white', border: 'none' }}
               />
             </div>

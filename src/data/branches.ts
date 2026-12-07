@@ -51,7 +51,8 @@ export interface Branch {
   servicesImage: string;
   highlightsImage: string;
   /** Branş sayfası hero slaytları (orijinal göz hero'su ile aynı yapı) */
-  slides: { image: string; title: string; sub: string }[];
+  /** position: görselin odak noktası (CSS background-position), ör. "center 25%" */
+  slides: { image: string; title: string; sub: string; position?: string }[];
   /** Branş tanıtım bölümü */
   intro: { title: [string, string]; text: string[]; facts: [string, string][] };
   services: BranchService[];
@@ -324,16 +325,16 @@ export const BRANCHES: Branch[] = [
       "Hekim kontrolünde planlanan FUE ve DHI saç ekimi, sakal ve kaş ekimi ile saç dökülmesine yönelik destek tedavileri. Greftlerin yerleşimi saç yapınıza göre planlanır.",
     accent: "#c9a27e",
     icon: "Feather",
-    image: u("photo-1562004760-aceed7bb0fe3"),
+    image: u("photo-1633179963355-44f57f194d54"),
     imageAlt: "Saç ekimi öncesi saçlı deri değerlendirmesi",
     secondaryImage: u("photo-1733685373279-a10ac3f255e7", 1200),
-    introImage: u("photo-1633179963355-44f57f194d54", 1200),
+    introImage: u("photo-1562004760-aceed7bb0fe3", 1200),
     servicesImage: u("photo-1638663188385-9783df89454a", 1200),
     highlightsImage: u("photo-1773078280516-df823e1c9d78", 1200),
     slides: [
-      { image: u("photo-1562004760-aceed7bb0fe3", 2200), title: "SAÇ ÇİZGİNİZ SİZE ÖZEL", sub: "HEKİM KONTROLÜNDE SAÇ EKİMİ" },
-      { image: u("photo-1733685373279-a10ac3f255e7", 2200), title: "FUE VE DHI SAÇ EKİMİ", sub: "DOĞAL VE KALICI SONUÇ" },
-      { image: u("photo-1652197468543-8bdff2c1247e", 2200), title: "SAKAL VE KAŞ EKİMİ", sub: "YÜZÜNÜZE UYGUN TASARIM" },
+      { image: u("photo-1633179963355-44f57f194d54", 2200), position: "center 30%", title: "SAÇ ÇİZGİNİZ SİZE ÖZEL", sub: "HEKİM KONTROLÜNDE SAÇ EKİMİ" },
+      { image: u("photo-1733685373279-a10ac3f255e7", 2200), position: "center 40%", title: "FUE VE DHI SAÇ EKİMİ", sub: "DOĞAL VE KALICI SONUÇ" },
+      { image: u("photo-1512663150964-d8f43c899f76", 2200), position: "center 20%", title: "SAKAL VE KAŞ EKİMİ", sub: "YÜZÜNÜZE UYGUN TASARIM" },
     ],
     intro: {
       title: ["Her ekim,", "bir planla başlar."],

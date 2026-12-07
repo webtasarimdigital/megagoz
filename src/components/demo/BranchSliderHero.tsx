@@ -54,8 +54,8 @@ export default function BranchSliderHero({ branch: b }: { branch: Branch }) {
 
   return (
     <div className="relative w-full">
-      {/* ── Slider (orijinal ölçüler) ── */}
-      <div className="relative w-full h-[55vh] min-h-[450px] md:h-[75vh] md:min-h-[600px] lg:h-[80vh] lg:min-h-[650px] xl:h-[85vh] xl:min-h-[700px] flex items-center justify-center overflow-hidden !font-sans group">
+      {/* ── Slider: hızlı randevu formu ilk ekranda görünsün diye yüksekliği sınırlı ── */}
+      <div className="relative w-full h-[50vh] min-h-[400px] md:h-[58vh] md:min-h-[480px] lg:h-[60vh] lg:min-h-[500px] xl:h-[62vh] xl:min-h-[530px] flex items-center justify-center overflow-hidden !font-sans group">
         <Swiper
           modules={[Autoplay, EffectFade, Navigation, Pagination]}
           effect="fade"
@@ -78,7 +78,7 @@ export default function BranchSliderHero({ branch: b }: { branch: Branch }) {
         >
           {b.slides.map((s, i) => (
             <SwiperSlide key={i}>
-              <div className="absolute inset-0 bg-cover bg-center pointer-events-none" style={{ backgroundImage: `url(${s.image})` }} />
+              <div className="absolute inset-0 bg-cover bg-center pointer-events-none" style={{ backgroundImage: `url(${s.image})`, backgroundPosition: s.position ?? "center" }} />
               <div className="absolute inset-0 bg-gradient-to-r from-[#162f5d]/70 via-[#162f5d]/30 to-transparent pointer-events-none" />
 
               <div className="relative z-10 w-full h-full flex flex-col justify-center container mx-auto px-4 max-w-6xl pb-24 md:pb-32 pointer-events-none">
@@ -113,7 +113,7 @@ export default function BranchSliderHero({ branch: b }: { branch: Branch }) {
       </div>
 
       {/* ── Hızlı randevu formu (alt kenara biner) ── */}
-      <div className="relative z-40 w-full px-4 md:px-8 max-w-[1250px] mx-auto -mt-[60px] md:-mt-[90px] mb-4">
+      <div className="relative z-40 w-full px-4 md:px-8 max-w-[1250px] mx-auto -mt-[60px] md:-mt-[100px] lg:-mt-[120px] mb-4">
         <div className="bg-white rounded-2xl shadow-[0_30px_60px_-15px_rgba(0,0,0,0.2)] p-8 md:p-10">
           <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <h3 className="text-xl md:text-[22px] font-black tracking-tight text-[#162f5d] flex gap-1.5 items-center uppercase">

@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { getBranch, type BranchId } from "@/data/branches";
 import DemoHeader from "./DemoHeader";
 import DemoFooter from "./DemoFooter";
-import BranchBar from "./BranchBar";
 import BranchAppointmentForm from "./BranchAppointmentForm";
 import OtherBranches from "./OtherBranches";
 import FaqList from "./FaqList";
@@ -44,7 +43,6 @@ export default function BranchLanding({ id, locale }: { id: BranchId; locale: st
   return (
     <main className="min-h-screen flex flex-col bg-white">
       <DemoHeader activeBranch={b.id} />
-      <BranchBar branchId={b.id} />
       <BranchSliderHero branch={b} />
       <BranchIntro branch={b} />
       <BranchServices branch={b} />
