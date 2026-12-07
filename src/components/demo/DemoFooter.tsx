@@ -1,10 +1,11 @@
 import { useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { MapPin, Phone, Mail, Clock, PhoneCall, MessageCircle, ArrowRight } from "lucide-react";
-import { getBranches } from "@/data/branches";
+import { getBranches, branchHref, serviceHref, type ServiceBranchId } from "@/data/branches";
 import { dt } from "./demoText";
 import { TREATMENTS_DATA } from "@/data/treatments";
 import BranchIcon from "./BranchIcon";
+import { SOCIAL } from "@/data/social";
 
 export default function DemoFooter() {
   const locale = useLocale() as "tr" | "en";
@@ -46,18 +47,21 @@ export default function DemoFooter() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-x-8 gap-y-12 mb-14">
           {/* Marka */}
           <div className="lg:col-span-3 space-y-6">
-            <Link prefetch={false} href="/demo" className="inline-block relative h-[60px] w-[230px]">
+            <Link prefetch={false} href="/" className="inline-block relative h-[60px] w-[230px]">
               <img src="/megagoz-logo-mobil.webp" alt="MegaGöz Logo" className="absolute inset-0 w-[90%] h-[90%] my-auto object-contain object-left" />
             </Link>
             <p className="text-[13px] leading-relaxed text-gray-300 font-medium">
               {T.footerAbout}
             </p>
             <div className="flex gap-3">
-              <a href="https://instagram.com/megagoz" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-10 h-10 rounded-full border border-gray-600 flex items-center justify-center text-gray-300 hover:bg-[#ecbb3f] hover:text-white hover:border-[#ecbb3f] transition-all">
+              <a href={SOCIAL.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-10 h-10 rounded-full border border-gray-600 flex items-center justify-center text-gray-300 hover:bg-[#ecbb3f] hover:text-white hover:border-[#ecbb3f] transition-all">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" x2="17.51" y1="6.5" y2="6.5" /></svg>
               </a>
-              <a href="https://www.facebook.com/profile.php?id=61579553615596#" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="w-10 h-10 rounded-full border border-gray-600 flex items-center justify-center text-gray-300 hover:bg-[#ecbb3f] hover:text-white hover:border-[#ecbb3f] transition-all">
+              <a href={SOCIAL.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="w-10 h-10 rounded-full border border-gray-600 flex items-center justify-center text-gray-300 hover:bg-[#ecbb3f] hover:text-white hover:border-[#ecbb3f] transition-all">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg>
+              </a>
+              <a href={SOCIAL.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="w-10 h-10 rounded-full border border-gray-600 flex items-center justify-center text-gray-300 hover:bg-[#ecbb3f] hover:text-white hover:border-[#ecbb3f] transition-all">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" /><path d="m10 15 5-3-5-3z" /></svg>
               </a>
             </div>
           </div>
@@ -68,10 +72,10 @@ export default function DemoFooter() {
               const links =
                 b.id === "goz"
                   ? TREATMENTS_DATA.slice(0, 4).map((c) => ({ k: c.id, t: c.title[locale], href: { pathname: "/tedaviler/[category]", params: { category: c.slug[locale] } } }))
-                  : b.services.slice(0, 4).map((s) => ({ k: s.slug, t: s.title, href: { pathname: "/demo/[brans]/[hizmet]", params: { brans: b.slug, hizmet: s.slug } } }));
+                  : b.services.slice(0, 4).map((s) => ({ k: s.slug, t: s.title, href: serviceHref(b.id as ServiceBranchId, s.slug) }));
               return (
                 <div key={b.id}>
-                  <Link href={{ pathname: "/demo/[brans]", params: { brans: b.slug } }} className="group flex items-center gap-2.5 mb-3">
+                  <Link href={branchHref(b.id)} className="group flex items-center gap-2.5 mb-3">
                     <span style={{ color: b.accent }}><BranchIcon icon={b.icon} size={16} /></span>
                     <h4 className="text-white font-black tracking-widest uppercase text-[13px] sm:text-[14px] group-hover:text-[#ecbb3f] transition-colors">{b.shortName}</h4>
                   </Link>
@@ -83,7 +87,7 @@ export default function DemoFooter() {
                       </li>
                     ))}
                     <li>
-                      <Link href={{ pathname: "/demo/[brans]", params: { brans: b.slug } }} className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[#ecbb3f] hover:gap-2.5 transition-all">
+                      <Link href={branchHref(b.id)} className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[#ecbb3f] hover:gap-2.5 transition-all">
                         {T.all} <ArrowRight size={13} />
                       </Link>
                     </li>
@@ -122,6 +126,8 @@ export default function DemoFooter() {
           <nav className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-[13px] text-gray-400 font-medium">
             <Link href="/hakkimizda" className="hover:text-[#ecbb3f]">{T.about}</Link>
             <Link href="/blog" className="hover:text-[#ecbb3f]">Blog</Link>
+            <Link href="/doktorlar" className="hover:text-[#ecbb3f]">{T.doctors}</Link>
+            <Link href="/videolar" className="hover:text-[#ecbb3f]">{T.videos}</Link>
             <Link href="/anlasmali-kurumlar" className="hover:text-[#ecbb3f]">{T.partnerInstitutions}</Link>
             <Link href="/kvkk" className="hover:text-[#ecbb3f]">KVKK</Link>
           </nav>

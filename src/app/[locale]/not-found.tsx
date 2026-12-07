@@ -1,8 +1,8 @@
 import { Link } from "@/i18n/navigation";
 import { Home, Phone } from "lucide-react";
 import { useTranslations, useLocale } from "next-intl";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import Header from "@/components/demo/DemoHeader";
+import Footer from "@/components/demo/DemoFooter";
 
 export default function NotFoundPage() {
   const locale = useLocale();

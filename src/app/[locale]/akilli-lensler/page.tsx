@@ -6,8 +6,8 @@ import { motion } from "framer-motion";
 import { CheckCircle2, Shield, Eye, Clock, Sparkles, ChevronRight, ArrowRight } from "lucide-react";
 import AppointmentFormSection from "@/components/AppointmentFormSection";
 import BeforeAfterSlider from "@/components/BeforeAfterSlider";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import Header from "@/components/demo/DemoHeader";
+import Footer from "@/components/demo/DemoFooter";
 
 const content = {
   tr: {
@@ -189,7 +189,7 @@ export default function SmartLensesPage() {
 
   return (
     <main className="min-h-screen bg-[#fafafc]">
-      <Header />
+      <Header activeBranch="goz" />
       {/* HERO SECTION - Visual Heavy */}
       <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-[#162f5d]">
         <div className="absolute inset-0 z-0">

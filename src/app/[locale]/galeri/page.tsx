@@ -1,18 +1,11 @@
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import Header from "@/components/demo/DemoHeader";
+import Footer from "@/components/demo/DemoFooter";
+import { INSTAGRAM_POSTS, SOCIAL } from "@/data/social";
 import Image from "next/image";
 import { useLocale } from "next-intl";
 
 export default function GalleryPage() {
   const locale = useLocale();
-  const instagramLinks = [
-    "DMYA8NmCRXK",
-    "DNDjKmKNtoj",
-    "DMnSH9bNlpt",
-    "DWBLFCXDhKo",
-    "DWQg-xAirwN",
-    "DWf9yStjbza"
-  ];
 
   return (
     <main className="min-h-screen flex flex-col bg-[#F8FAFC]">
@@ -52,10 +45,12 @@ export default function GalleryPage() {
       <div className="container mx-auto px-4 md:px-6 max-w-[1300px] relative z-20 -mt-16 md:-mt-24 pb-24">
         {/* Instagram Iframes Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {instagramLinks.map((code, idx) => (
-            <div key={idx} className="bg-white rounded-[30px] shadow-lg hover:shadow-2xl transition-shadow duration-300 overflow-hidden border border-gray-100 flex justify-center w-full">
+          {INSTAGRAM_POSTS.map((code) => (
+            <div key={code} className="bg-white rounded-[30px] shadow-lg hover:shadow-2xl transition-shadow duration-300 overflow-hidden border border-gray-100 flex justify-center w-full">
               <iframe 
                 src={`https://www.instagram.com/p/${code}/embed`}
+                title={`Instagram ${code}`}
+                loading="lazy"
                 allowTransparency={true}
                 frameBorder={0}
                 scrolling="no"
@@ -64,6 +59,11 @@ export default function GalleryPage() {
               />
             </div>
           ))}
+        </div>
+        <div className="mt-12 flex justify-center">
+          <a href={SOCIAL.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-[#162f5d] text-white font-black text-[13px] tracking-widest uppercase h-[52px] px-7 rounded-lg hover:bg-[#ecbb3f] hover:text-[#162f5d] transition-colors">
+            {locale === 'en' ? 'Follow @megagoz on Instagram' : "Instagram'da @megagoz'u takip edin"}
+          </a>
         </div>
       </div>
       <Footer />

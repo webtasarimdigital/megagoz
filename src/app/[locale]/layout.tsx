@@ -8,8 +8,9 @@ import "../globals.css"; // Note the relative path adjust since it's now in [loc
 import FloatingActions from "@/components/FloatingActions";
 
 export const metadata: Metadata = {
-  title: "Megagöz | Göz Sağlığı Merkezi, Ümraniye - İstanbul",
-  description: "İstanbul Ümraniye'deki güvenilir adresiniz Megagöz. Gelişmiş teknoloji lazer tedavileri, katarakt ve akıllı lens ameliyatları için tam donanımlı polikliniğimizde uzman hekim kadromuzla yanınızdayız.",
+  metadataBase: new URL("https://www.megagoz.com"),
+  title: "MegaGöz Tıp Merkezi | Göz, Medikal Estetik, Saç Ekimi ve Diş - Ümraniye, İstanbul",
+  description: "Ümraniye'deki MegaGöz Tıp Merkezi'nde göz sağlığı, medikal estetik, saç ekimi ve diş tedavileri tek çatı altında, uzman hekim kadrosuyla.",
   icons: {
     icon: "/favicon-megagoz.jpg",
     shortcut: "/favicon-megagoz.jpg",
@@ -36,7 +37,7 @@ export default async function LocaleLayout({
  
   // Providing all messages to the client
   // side is the easiest way to get started
-  const messages = await getMessages();
+  const messages = await getMessages({ locale });
  
   return (
     <html lang={locale} suppressHydrationWarning>
@@ -88,16 +89,28 @@ export default async function LocaleLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "MedicalClinic",
-              "name": "Megagöz Göz Sağlığı Merkezi",
+              "name": "MegaGöz Tıp Merkezi",
               "url": "https://www.megagoz.com",
               "logo": "https://www.megagoz.com/logo.webp",
               "image": "https://www.megagoz.com/logo.webp",
-              "description": "İstanbul Ümraniye'deki güvenilir adresiniz Megagöz. Gelişmiş teknoloji lazer tedavileri, katarakt ve akıllı lens ameliyatları için uzman hekim kadromuzla yanınızdayız.",
+              "description": "Ümraniye'deki MegaGöz Tıp Merkezi'nde göz sağlığı, medikal estetik, saç ekimi ve diş tedavileri tek çatı altında, uzman hekim kadrosuyla.",
               "telephone": "4440320",
+              "sameAs": [
+                "https://www.instagram.com/megagoz/",
+                "https://www.youtube.com/@Megag%C3%B6zT%C4%B1pMerkezi",
+                "https://www.facebook.com/profile.php?id=61579553615596"
+              ],
+              "department": [
+                { "@type": "MedicalClinic", "name": "MegaGöz Göz Sağlığı", "url": "https://www.megagoz.com/goz", "medicalSpecialty": "Optometry" },
+                { "@type": "MedicalClinic", "name": "MegaGöz Medikal Estetik", "url": "https://www.megagoz.com/medikal-estetik", "medicalSpecialty": "Dermatology" },
+                { "@type": "MedicalClinic", "name": "MegaGöz Saç Ekimi", "url": "https://www.megagoz.com/sac-ekimi", "medicalSpecialty": "PlasticSurgery" },
+                { "@type": "Dentist", "name": "MegaGöz Diş", "url": "https://www.megagoz.com/dis" }
+              ],
               "email": "info@megagoz.com",
               "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "İhtisas Sokak. No:3",
+                "streetAddress": "İstiklal Mah. Gamsız Sk. No:3",
+                "postalCode": "34762",
                 "addressLocality": "Ümraniye",
                 "addressRegion": "İstanbul",
                 "addressCountry": "TR"
@@ -110,7 +123,9 @@ export default async function LocaleLayout({
               },
               "medicalSpecialty": [
                 "Optometry",
+                "Dermatology",
                 "PlasticSurgery",
+                "Dentistry",
                 "Surgical"
               ]
             })
@@ -141,7 +156,7 @@ export default async function LocaleLayout({
         </noscript>
         {/* End Meta Pixel (noscript) */}
 
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider locale={locale} messages={messages}>
           <div className="flex flex-col w-screen max-w-[100vw] overflow-x-hidden min-h-screen relative">
             {children}
             <FloatingActions />

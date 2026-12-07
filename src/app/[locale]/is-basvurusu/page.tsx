@@ -2,8 +2,8 @@
 
 import { useTranslations, useLocale } from "next-intl";
 import { Briefcase, Building, Mail, MapPin, Phone } from "lucide-react";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import Header from "@/components/demo/DemoHeader";
+import Footer from "@/components/demo/DemoFooter";
 import Image from "next/image";
 import { useState } from "react";
 

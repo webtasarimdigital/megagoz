@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-// Branş verilerinin İngilizce metinleri (DEMO).
+// Branş verilerinin İngilizce metinleri.
 // Yalnızca metin alanları burada; slug, görsel, renk gibi alanlar
 // branches.ts'ten gelir ve getBranches("en") ile birleştirilir.
 // ─────────────────────────────────────────────────────────────

@@ -58,11 +58,39 @@ export const routing = defineRouting({
       tr: '/kvkk',
       en: '/kvkk'
     },
-    // ── Çok branşlı yapı DEMO rotaları (noindex) ──
-    '/demo': '/demo',
-    '/demo/yapi': '/demo/yapi',
-    '/demo/[brans]': '/demo/[brans]',
-    '/demo/[brans]/[hizmet]': '/demo/[brans]/[hizmet]'
+    '/videolar': {
+      tr: '/videolar',
+      en: '/videos'
+    },
+    // ── Branşlar ──
+    '/goz': {
+      tr: '/goz',
+      en: '/eye-health'
+    },
+    '/medikal-estetik': {
+      tr: '/medikal-estetik',
+      en: '/medical-aesthetics'
+    },
+    '/medikal-estetik/[hizmet]': {
+      tr: '/medikal-estetik/[hizmet]',
+      en: '/medical-aesthetics/[hizmet]'
+    },
+    '/sac-ekimi': {
+      tr: '/sac-ekimi',
+      en: '/hair-transplant'
+    },
+    '/sac-ekimi/[hizmet]': {
+      tr: '/sac-ekimi/[hizmet]',
+      en: '/hair-transplant/[hizmet]'
+    },
+    '/dis': {
+      tr: '/dis',
+      en: '/dental'
+    },
+    '/dis/[hizmet]': {
+      tr: '/dis/[hizmet]',
+      en: '/dental/[hizmet]'
+    }
   }
 });
 

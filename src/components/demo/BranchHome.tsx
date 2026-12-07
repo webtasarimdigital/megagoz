@@ -8,6 +8,7 @@ import BranchIcon from "./BranchIcon";
 import { TREATMENTS_DATA } from "@/data/treatments";
 import { useLocale } from "next-intl";
 import { dt } from "./demoText";
+import { serviceHref, type ServiceBranchId } from "@/data/branches";
 
 const useT = () => dt(useLocale());
 
@@ -90,7 +91,7 @@ export function BranchIntro({ branch: b }: { branch: Branch }) {
 
         <motion.div initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.8 }} className="relative">
           <div className="relative h-[380px] sm:h-[480px] rounded-[28px] overflow-hidden shadow-2xl">
-            <img src={b.secondaryImage} alt={b.name} className="absolute inset-0 w-full h-full object-cover" />
+            <img src={b.introImage} alt={b.imageAlt} className="absolute inset-0 w-full h-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#162f5d]/40 to-transparent" />
           </div>
           {/* Hızlı bilgiler */}
@@ -140,7 +141,7 @@ function useCards(b: Branch): Card[] {
     key: s.slug,
     title: s.title,
     excerpt: s.excerpt,
-    href: { pathname: "/demo/[brans]/[hizmet]", params: { brans: b.slug, hizmet: s.slug } },
+    href: serviceHref(b.id as ServiceBranchId, s.slug),
     chips: [s.duration, `${T.recovery}: ${s.recovery}`],
   }));
 }
@@ -177,7 +178,7 @@ export function BranchServices({ branch: b }: { branch: Branch }) {
           {/* Öne çıkan hizmet — görselli büyük kart */}
           <motion.div variants={item} className="md:col-span-2 lg:col-span-1 lg:row-span-2">
             <Link href={first.href} className="group relative h-[380px] lg:h-full min-h-[380px] flex flex-col justify-end rounded-[24px] overflow-hidden bg-[#162f5d] shadow-2xl">
-              <img src={b.secondaryImage} alt={first.title} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+              <img src={b.servicesImage} alt={first.title} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0a111a] via-[#0a111a]/60 to-transparent" />
               <span className="absolute top-5 left-5 px-3 py-1 rounded-full bg-[#ecbb3f] text-[#162f5d] text-[10px] font-black tracking-widest uppercase">{T.mostPreferred}</span>
               <div className="relative p-7">
@@ -304,7 +305,7 @@ export function BranchHighlights({ branch: b }: { branch: Branch }) {
 
             {/* Branş görseli (aşağı kaydırılmış, katmanlı görünüm) */}
             <div className="relative mt-14 sm:mt-20 aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl ring-1 ring-black/5">
-              <img src={b.secondaryImage} alt={b.name} className="absolute inset-0 w-full h-full object-cover" />
+              <img src={b.highlightsImage} alt={b.name} className="absolute inset-0 w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#162f5d]/60 via-transparent to-transparent" />
               <span className="absolute left-4 bottom-4 inline-flex items-center gap-2 bg-white/95 backdrop-blur px-3 py-2 rounded-xl shadow-lg text-[12px] sm:text-[13px] font-black text-[#162f5d]">
                 <span className="w-7 h-7 rounded-lg bg-[#162f5d] flex items-center justify-center" style={{ color: b.accent }}>

@@ -1,177 +1,111 @@
-import { useLocale, useTranslations } from "next-intl";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import type { Metadata } from "next";
 import Image from "next/image";
+import { getTranslations } from "next-intl/server";
 import { ArrowRight, Calendar } from "lucide-react";
+import Header from "@/components/demo/DemoHeader";
+import Footer from "@/components/demo/DemoFooter";
+import BranchIcon from "@/components/demo/BranchIcon";
 import { Link } from "@/i18n/navigation";
+import { getPosts } from "@/data/blog";
+import { getBranches, type BranchId } from "@/data/branches";
 
-export default function BlogPage() {
-  const t = useTranslations("Blog");
-  const locale = useLocale();
+type Params = { params: Promise<{ locale: string }>; searchParams: Promise<{ kategori?: string }> };
 
-  const blogPosts = locale === "tr" ? [
-    {
-      id: 1,
-      title: "Lazer Göz Ameliyatı (Göz Çizdirme) Nedir?",
-      slug: "lazer-goz-ameliyati-nedir",
-      excerpt: "Miyop, hipermetrop ve astigmatizmanın saniyeler içinde tedavi edildiği modern lazer operasyonları hakkında tüm detaylar.",
-      date: "14 Nisan 2026",
-      image: "/images/blog_laser_eye.webp"
-    },
-    {
-      id: 2,
-      title: "Göz Rengi Değiştirmek Mümkün Mü?",
-      slug: "goz-rengi-degistirme",
-      excerpt: "Keratopigmentasyon ve lazer gibi yöntemlerle göz rengi değişimi tıp dünyasında nasıl uygulanıyor?",
-      date: "10 Nisan 2026",
-      image: "/images/megagoz-katarakt-tedavisi.webp"
-    },
-    {
-      id: 3,
-      title: "Çocuklarda Göz Sağlığının Önemi ve Miyopi Salgını",
-      slug: "cocuklarda-goz-sagligi",
-      excerpt: "Göz tembelliği ve şaşılık gibi problemlerin erken teşhisi, çocuğunuzun gelecekteki eğitim hayatını ve görüş kalitesini belirler.",
-      date: "05 Nisan 2026",
-      image: "/images/blog_child_eye.webp"
-    },
-    {
-      id: 4,
-      title: "Katarakt Belirtileri ve Modern Tedavisi",
-      slug: "katarakt-belirtileri-ve-tedavisi",
-      excerpt: "Yaşa bağlı görme kayıplarının en sık nedeni olan kataraktın dikişsiz fako cerrahisi ile çok kısa sürede tedavisi.",
-      date: "28 Mart 2026",
-      image: "/images/megagoz-tedavi-sonrasi.webp"
-    },
-    {
-      id: 5,
-      title: "Kuru Göz Sendromu Nasıl Geçer?",
-      slug: "kuru-goz-sendromu",
-      excerpt: "Bilgisayar başında uzun saatler harcayanların kabusu kuru göz için alınabilecek pratik önlemler ve damla tedavileri.",
-      date: "20 Mart 2026",
-      image: "/images/slide2.webp"
-    },
-    {
-      id: 6,
-      title: "Akıllı Lens (Göz İçi Mercek) Kimlere Uygulanır?",
-      slug: "akilli-lens-tedavisi",
-      excerpt: "Yakından uzağa tüm mesafelerde pırıl pırıl bir görüş sağlayan trifokal (akıllı) mercek cerrahisinin avantajları ve uygunluk şartları.",
-      date: "15 Mart 2026",
-      image: "/images/blog_smart_lens.webp"
-    }
-  ] : [
-    {
-      id: 1,
-      title: "What is Laser Eye Surgery?",
-      slug: "what-is-laser-eye-surgery",
-      excerpt: "All the details about modern laser operations treating myopia, hypermetropia, and astigmatism in seconds.",
-      date: "April 14, 2026",
-      image: "/images/blog_laser_eye.webp"
-    },
-    {
-      id: 2,
-      title: "Is It Possible to Change Eye Color?",
-      slug: "eye-color-change",
-      excerpt: "How eye color change with methods like keratopigmentation and lasers is strictly applied in the medical world.",
-      date: "April 10, 2026",
-      image: "/images/megagoz-katarakt-tedavisi.webp"
-    },
-    {
-      id: 3,
-      title: "Importance of Eye Health in Children",
-      slug: "eye-health-in-children",
-      excerpt: "Early diagnosis of problems like lazy eye and strabismus determines your child's future educational life.",
-      date: "April 05, 2026",
-      image: "/images/blog_child_eye.webp"
-    },
-    {
-      id: 4,
-      title: "Cataract Symptoms and Modern Treatment",
-      slug: "cataract-symptoms-and-treatment",
-      excerpt: "The most frequent cause of age-related vision loss, treated in a very short time with seamless phaco surgery.",
-      date: "March 28, 2026",
-      image: "/images/megagoz-tedavi-sonrasi.webp"
-    },
-    {
-      id: 5,
-      title: "How to Cure Dry Eye Syndrome?",
-      slug: "how-to-cure-dry-eye",
-      excerpt: "Practical measures and drop treatments that can be taken for dry eye, the persistent nightmare of heavy computer users.",
-      date: "March 20, 2026",
-      image: "/images/slide2.webp"
-    },
-    {
-      id: 6,
-      title: "Who Is Eligible for Smart Lenses?",
-      slug: "who-is-eligible-for-smart-lenses",
-      excerpt: "Advantages and eligibility conditions of trifocal (smart) intraocular lens surgery providing sparkling vision at all distances.",
-      date: "March 15, 2026",
-      image: "/images/blog_smart_lens.webp"
-    }
+export async function generateMetadata({ params, searchParams }: Params): Promise<Metadata> {
+  const { locale } = await params;
+  const { kategori } = await searchParams;
+  const b = getBranches(locale).find((x) => x.id === kategori);
+  const base = locale === "en" ? "Blog | MegaGöz Medical Centre" : "Blog | MegaGöz Tıp Merkezi";
+  return {
+    title: b ? `${b.name} · ${base}` : base,
+    description:
+      locale === "en"
+        ? "Articles on eye health, medical aesthetics, hair transplant and dental health from the MegaGöz medical team."
+        : "MegaGöz hekim kadrosundan göz sağlığı, medikal estetik, saç ekimi ve diş sağlığı üzerine bilgilendirici yazılar.",
+    // Kategori filtreleri aynı sayfanın görünümleridir; ana adres canonical kabul edilir
+    alternates: b ? { canonical: locale === "en" ? "/en/blog" : "/blog" } : undefined,
+  };
+}
+
+export default async function BlogPage({ params, searchParams }: Params) {
+  const { locale } = await params;
+  const { kategori } = await searchParams;
+  const t = await getTranslations({ locale, namespace: "Blog" });
+  const en = locale === "en";
+  const branches = getBranches(locale);
+  const active = branches.find((b) => b.id === kategori)?.id as BranchId | undefined;
+  const all = getPosts(locale);
+  const posts = active ? all.filter((p) => p.branch === active) : all;
+  const nameOf = (id: BranchId) => branches.find((x) => x.id === id)!.shortName;
+
+  const tabs: { id?: BranchId; label: string; count: number; accent?: string; icon?: (typeof branches)[number]["icon"] }[] = [
+    { label: en ? "All" : "Tümü", count: all.length },
+    ...branches.map((b) => ({ id: b.id, label: b.shortName, count: all.filter((p) => p.branch === b.id).length, accent: b.accent, icon: b.icon })),
   ];
 
   return (
     <main className="min-h-screen flex flex-col bg-[#F8FAFC]">
       <Header />
-      
-      {/* Hero Header Area */}
-      <div className="relative w-full h-[500px] md:h-[650px] flex items-center justify-center pt-16 md:pt-24 pb-8 md:pb-12">
-        <Image 
-          src="/images/slide3.webp" 
-          alt="Blog Background" 
-          fill 
-          priority
-          className="object-cover object-center" 
-        />
-        <div className="absolute inset-0 bg-[#0a111a]/85 z-0" />
-        
-        <div className="relative z-10 flex flex-col items-center justify-center text-center px-4 max-w-4xl">
+
+      <section className="relative w-full h-[380px] md:h-[460px] flex items-center justify-center">
+        <Image src="/images/slide3.webp" alt="MegaGöz Blog" fill priority className="object-cover object-center" />
+        <div className="absolute inset-0 bg-[#0a111a]/85" />
+        <div className="relative z-10 flex flex-col items-center text-center px-4 max-w-4xl -mt-10">
           <div className="flex items-center gap-4 mb-4">
             <div className="h-[1px] w-8 md:w-12 bg-[#ecbb3f]" />
-            <span className="text-[#ecbb3f] font-bold tracking-[0.2em] uppercase text-xs md:text-sm">
-              MEGAGÖZ BLOG
-            </span>
+            <span className="text-[#ecbb3f] font-bold tracking-[0.2em] uppercase text-xs md:text-sm">MEGAGÖZ BLOG</span>
             <div className="h-[1px] w-8 md:w-12 bg-[#ecbb3f]" />
           </div>
-          
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight mb-4 md:mb-6">
-            {t("title")}
-          </h1>
-          
-          <p className="text-gray-300 text-sm md:text-base font-medium leading-relaxed max-w-2xl px-4">
-            {t("subtitle")}
-          </p>
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight mb-4 md:mb-6">{t("title")}</h1>
+          <p className="text-gray-300 text-sm md:text-base font-medium leading-relaxed max-w-2xl px-4">{t("subtitle")}</p>
         </div>
-      </div>
+      </section>
 
-      {/* Main Blog Grid (Overlapping) */}
-      <div className="container mx-auto px-4 sm:px-6 max-w-[1300px] relative z-20 -mt-24 md:-mt-32 pb-20">
+      <div className="container mx-auto px-4 sm:px-6 max-w-[1300px] relative z-20 -mt-16 md:-mt-20 pb-20">
+        {/* Kategori sekmeleri */}
+        <nav aria-label={en ? "Blog categories" : "Blog kategorileri"} className="bg-white rounded-2xl shadow-lg border border-gray-100 p-2 mb-10 flex gap-2 overflow-x-auto">
+          {tabs.map((tab) => {
+            const on = tab.id === active;
+            return (
+              <Link
+                key={tab.label}
+                href={tab.id ? { pathname: "/blog", query: { kategori: tab.id } } : "/blog"}
+                scroll={false}
+                aria-current={on ? "page" : undefined}
+                className={`shrink-0 flex items-center gap-2 h-[48px] px-5 rounded-xl text-[14px] font-bold whitespace-nowrap transition-colors ${
+                  on ? "bg-[#162f5d] text-white" : "text-[#162f5d] hover:bg-[#f4f6fa]"
+                }`}
+              >
+                {tab.icon && (
+                  <span style={{ color: tab.accent }}>
+                    <BranchIcon icon={tab.icon} size={16} />
+                  </span>
+                )}
+                {tab.label}
+                <span className={`text-[11px] font-black px-2 py-0.5 rounded-full ${on ? "bg-[#ecbb3f] text-[#162f5d]" : "bg-[#f4f6fa] text-gray-500"}`}>{tab.count}</span>
+              </Link>
+            );
+          })}
+        </nav>
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
-          {blogPosts.map((post) => (
-            <Link href={{ pathname: '/blog/[slug]', params: { slug: post.slug } }} key={post.id} className="group flex flex-col bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
-              
+          {posts.map((post) => (
+            <Link
+              href={{ pathname: "/blog/[slug]", params: { slug: post.slug } }}
+              key={post.id}
+              className="group flex flex-col bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 hover:shadow-2xl transition-all duration-300 hover:-translate-y-2"
+            >
               <div className="relative h-64 w-full overflow-hidden">
-                <Image 
-                  src={post.image} 
-                  alt={post.title} 
-                  fill 
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
-                />
+                <Image src={post.image} alt={post.title} fill sizes="(min-width:1024px) 400px, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-110" />
+                <span className="absolute top-4 left-4 bg-[#162f5d]/90 backdrop-blur-sm text-[#ecbb3f] font-bold text-xs uppercase px-3 py-1.5 rounded-lg">{nameOf(post.branch)}</span>
               </div>
-
               <div className="p-8 flex flex-col flex-1">
                 <div className="flex items-center gap-2 text-gray-400 mb-4 text-xs font-bold uppercase tracking-widest">
-                   <Calendar size={14} />
-                   <span>{post.date}</span>
+                  <Calendar size={14} />
+                  <span>{post.date}</span>
                 </div>
-                
-                <h3 className="text-xl font-bold text-[#162f5d] mb-3 leading-snug group-hover:text-[#ecbb3f] transition-colors">
-                  {post.title}
-                </h3>
-                
-                <p className="text-gray-500 text-sm leading-relaxed mb-6 flex-1 line-clamp-3">
-                  {post.excerpt}
-                </p>
-
+                <h2 className="text-xl font-bold text-[#162f5d] mb-3 leading-snug group-hover:text-[#ecbb3f] transition-colors">{post.title}</h2>
+                <p className="text-gray-500 text-sm leading-relaxed mb-6 flex-1 line-clamp-3">{post.excerpt}</p>
                 <div className="mt-auto flex items-center gap-2 text-[#ecbb3f] font-bold text-sm tracking-wider uppercase">
                   {t("read_more")}
                   <ArrowRight size={16} className="transition-transform group-hover:translate-x-2" />
@@ -181,7 +115,7 @@ export default function BlogPage() {
           ))}
         </div>
       </div>
-      
+
       <Footer />
     </main>
   );

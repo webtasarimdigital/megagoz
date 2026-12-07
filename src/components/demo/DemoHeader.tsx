@@ -6,24 +6,60 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useLocale } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { X, Phone, MapPin, ChevronDown, ArrowRight, Calendar } from "lucide-react";
-import { getBranches, type BranchId } from "@/data/branches";
+import { getBranches, type BranchId, branchHref, serviceHref, type ServiceBranchId } from "@/data/branches";
 import { TREATMENTS_DATA } from "@/data/treatments";
 import BranchIcon from "./BranchIcon";
 import { dt } from "./demoText";
+import { translateBlogSlug } from "@/data/blogSlugs";
+import { SOCIAL } from "@/data/social";
 
 type Loc = "tr" | "en";
 
 const NAV_TEXT = "text-[14px] 2xl:text-[15px] font-bold tracking-wide whitespace-nowrap transition-colors";
 
-/** Dil seçimi: aynı sayfanın diğer dildeki adresine geçer */
+/**
+ * Dil seçimi: aynı sayfanın diğer dildeki adresine geçer.
+ * Blog ve tedavi sayfalarında adres parçaları dile göre farklı olduğundan çevrilir;
+ * karşılığı bulunamazsa bir üst sayfaya gidilir.
+ */
 function useSwitchLocale() {
   const router = useRouter();
-  const pathname = usePathname();
+  const pathname = usePathname() as string;
   const params = useParams();
   return (next: Loc) => {
     const { locale: _ignored, ...rest } = params as Record<string, string>;
-    // @ts-expect-error -- dinamik demo rotaları için genel parametre desteği
-    router.replace({ pathname, params: rest }, { locale: next });
+    let target = pathname;
+    const p: Record<string, string> = { ...rest };
+
+    if (pathname === "/blog/[slug]") {
+      const slug = translateBlogSlug(p.slug, next);
+      if (slug) p.slug = slug;
+      else {
+        target = "/blog";
+        delete p.slug;
+      }
+    } else if (pathname.startsWith("/tedaviler/[category]")) {
+      const cat = TREATMENTS_DATA.find((c) => c.slug.tr === p.category || c.slug.en === p.category || c.id === p.category);
+      if (!cat) {
+        target = "/tedaviler";
+        delete p.category;
+        delete p.slug;
+      } else {
+        p.category = cat.slug[next];
+        if (p.slug) {
+          const item = cat.items.find((i) => (typeof i.slug === "string" ? i.slug === p.slug : i.slug.tr === p.slug || i.slug.en === p.slug));
+          if (item) p.slug = typeof item.slug === "string" ? item.slug : item.slug[next];
+          else {
+            target = "/tedaviler/[category]";
+            delete p.slug;
+          }
+        }
+      }
+    }
+    // Sorgu parametrelerini (ör. blog ?kategori=) koru
+    const query = typeof window !== "undefined" ? Object.fromEntries(new URLSearchParams(window.location.search)) : undefined;
+    // @ts-expect-error -- tüm rotalar için genel parametre desteği
+    router.replace({ pathname: target, params: p, query }, { locale: next });
   };
 }
 
@@ -57,7 +93,7 @@ export default function DemoHeader({ activeBranch }: { activeBranch?: BranchId }
     return b.services.map((s) => ({
       key: s.slug,
       title: s.title,
-      href: { pathname: "/demo/[brans]/[hizmet]" as const, params: { brans: b.slug, hizmet: s.slug } },
+      href: serviceHref(b.id as ServiceBranchId, s.slug),
     }));
   };
 
@@ -131,11 +167,14 @@ export default function DemoHeader({ activeBranch }: { activeBranch?: BranchId }
                 <Phone size={14} /> 444 0 320
               </a>
               <span className="text-white/60">|</span>
-              <a href="https://instagram.com/megagoz" target="_blank" rel="noopener noreferrer" className="hover:text-gray-200" aria-label="Instagram">
+              <a href={SOCIAL.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-gray-200" aria-label="Instagram">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" x2="17.51" y1="6.5" y2="6.5" /></svg>
               </a>
-              <a href="https://www.facebook.com/profile.php?id=61579553615596#" target="_blank" rel="noopener noreferrer" className="hover:text-gray-200" aria-label="Facebook">
+              <a href={SOCIAL.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-gray-200" aria-label="Facebook">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg>
+              </a>
+              <a href={SOCIAL.youtube} target="_blank" rel="noopener noreferrer" className="hover:text-gray-200" aria-label="YouTube">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" /><path d="m10 15 5-3-5-3z" /></svg>
               </a>
               <span className="text-white/60">|</span>
 
@@ -184,14 +223,14 @@ export default function DemoHeader({ activeBranch }: { activeBranch?: BranchId }
             }`}
           >
             {/* Logo */}
-            <Link href="/demo" className="relative shrink-0 w-[140px] min-[390px]:w-[150px] sm:w-[180px] xl:w-[250px] 2xl:w-[300px] h-[54px] sm:h-[62px] xl:h-[78px]">
+            <Link href="/" className="relative shrink-0 w-[140px] min-[390px]:w-[150px] sm:w-[180px] xl:w-[250px] 2xl:w-[300px] h-[54px] sm:h-[62px] xl:h-[78px]">
               <img src="/megagoz-logo-mobil.webp" alt="MegaGöz Tıp Merkezi" className="absolute inset-0 w-full h-full object-contain object-left xl:hidden" />
               <img src="/logo.webp" alt="MegaGöz Tıp Merkezi" className="absolute inset-0 w-full h-full object-contain scale-[1.15] hidden xl:block" />
             </Link>
 
             {/* Masaüstü menü */}
             <nav className="hidden xl:flex items-center gap-5 2xl:gap-7 h-full">
-              <Link href="/demo" onMouseEnter={() => setOpenMenu(null)} className={`${NAV_TEXT} text-[#162f5d] hover:text-[#ecbb3f] py-4 uppercase`}>
+              <Link href="/" onMouseEnter={() => setOpenMenu(null)} className={`${NAV_TEXT} text-[#162f5d] hover:text-[#ecbb3f] py-4 uppercase`}>
                 {T.home}
               </Link>
 
@@ -226,7 +265,7 @@ export default function DemoHeader({ activeBranch }: { activeBranch?: BranchId }
                 return (
                   <div key={b.id} className="h-full flex items-center" onMouseEnter={() => setOpenMenu(b.id)}>
                     <Link
-                      href={{ pathname: "/demo/[brans]", params: { brans: b.slug } }}
+                      href={branchHref(b.id)}
                       className={`${NAV_TEXT} relative flex items-center gap-1 py-4 ${open || active ? "text-[#ecbb3f]" : "text-[#162f5d] hover:text-[#ecbb3f]"}`}
                     >
                       {b.shortName.toLocaleUpperCase(locale === "tr" ? "tr-TR" : "en-US")}
@@ -318,7 +357,7 @@ export default function DemoHeader({ activeBranch }: { activeBranch?: BranchId }
                       <h3 className="text-2xl font-black tracking-tight mb-2">{openBranch.name}</h3>
                       <p className="text-[13px] text-gray-300 leading-relaxed mb-6">{openBranch.tagline}</p>
                       <Link
-                        href={{ pathname: "/demo/[brans]", params: { brans: openBranch.slug } }}
+                        href={branchHref(openBranch.id)}
                         onClick={() => setOpenMenu(null)}
                         className="inline-flex items-center gap-2 text-[#ecbb3f] text-[12px] font-black uppercase tracking-widest hover:gap-3 transition-all"
                       >
@@ -329,7 +368,7 @@ export default function DemoHeader({ activeBranch }: { activeBranch?: BranchId }
                   <div className="flex-1 p-8">
                     <div className="flex items-center justify-between border-b border-gray-100 pb-3 mb-5">
                       <span className="font-bold text-lg text-[#162f5d]">{openBranch.id === "goz" ? T.eyeTreatments : T.servicesOf(openBranch.shortName)}</span>
-                      <Link href={{ pathname: "/demo/[brans]", params: { brans: openBranch.slug } }} onClick={() => setOpenMenu(null)} className="text-[#ecbb3f] text-xs font-bold uppercase tracking-wider hover:text-[#cda669]">
+                      <Link href={branchHref(openBranch.id)} onClick={() => setOpenMenu(null)} className="text-[#ecbb3f] text-xs font-bold uppercase tracking-wider hover:text-[#cda669]">
                         {T.viewAll}
                       </Link>
                     </div>
@@ -364,7 +403,7 @@ export default function DemoHeader({ activeBranch }: { activeBranch?: BranchId }
               className="fixed inset-0 bg-[#0c1a32] z-[1000] xl:hidden flex flex-col"
             >
               <div className="flex items-center justify-between px-5 h-[76px] border-b border-white/5 shrink-0">
-                <Link href="/demo" onClick={() => setMobileOpen(false)} className="h-[54px]">
+                <Link href="/" onClick={() => setMobileOpen(false)} className="h-[54px]">
                   <img src="/megagoz-logo-mobil.webp" alt="MegaGöz" className="h-full w-auto object-contain" />
                 </Link>
                 <button onClick={() => setMobileOpen(false)} className="w-10 h-10 rounded-xl border border-white/20 bg-white/5 flex items-center justify-center text-white" aria-label={T.closeMenu}>
@@ -378,7 +417,7 @@ export default function DemoHeader({ activeBranch }: { activeBranch?: BranchId }
                   {BRANCHES.map((b) => (
                     <Link
                       key={b.id}
-                      href={{ pathname: "/demo/[brans]", params: { brans: b.slug } }}
+                      href={branchHref(b.id)}
                       onClick={() => setMobileOpen(false)}
                       className={`relative h-[118px] rounded-2xl overflow-hidden flex flex-col justify-end p-3.5 border ${activeBranch === b.id ? "border-[#ecbb3f]" : "border-white/10"}`}
                     >
@@ -392,7 +431,7 @@ export default function DemoHeader({ activeBranch }: { activeBranch?: BranchId }
                   ))}
                 </div>
 
-                <MobileLink href="/demo" onClick={() => setMobileOpen(false)}>{T.home}</MobileLink>
+                <MobileLink href="/" onClick={() => setMobileOpen(false)}>{T.home}</MobileLink>
 
                 <MobileAccordion title={T.corporate} id="kurumsal" open={mobileSection} setOpen={setMobileSection}>
                   {T.corporateLinks.map((l) => (
@@ -404,7 +443,7 @@ export default function DemoHeader({ activeBranch }: { activeBranch?: BranchId }
 
                 {BRANCHES.map((b) => (
                   <MobileAccordion key={b.id} title={b.shortName} id={b.id} open={mobileSection} setOpen={setMobileSection} dot={b.accent}>
-                    <Link href={{ pathname: "/demo/[brans]", params: { brans: b.slug } }} onClick={() => setMobileOpen(false)} className="text-[12px] font-black text-[#ecbb3f] uppercase tracking-widest">
+                    <Link href={branchHref(b.id)} onClick={() => setMobileOpen(false)} className="text-[12px] font-black text-[#ecbb3f] uppercase tracking-widest">
                       {T.branchHomeArrow}
                     </Link>
                     {branchLinks(b.id).map((l) => (

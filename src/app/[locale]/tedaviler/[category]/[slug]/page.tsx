@@ -2,8 +2,8 @@
 
 import { useLocale } from "next-intl";
 import { use, useState } from "react";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import Header from "@/components/demo/DemoHeader";
+import Footer from "@/components/demo/DemoFooter";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft, User, Activity, AlertCircle, Share2, CheckCircle2, ChevronDown, ChevronUp } from "lucide-react";
 import Image from "next/image";
@@ -43,7 +43,7 @@ export default function TreatmentDetailPage({ params }: { params: Promise<{ loca
 
   return (
     <main className="min-h-screen flex flex-col bg-[#F8FAFC]">
-      <Header />
+      <Header activeBranch="goz" />
       
       {/* Detail Hero Section */}
       <div className="relative w-full h-[60vh] min-h-[500px] flex items-end pb-16 pt-32 shrink-0">

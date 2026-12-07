@@ -1,50 +1,32 @@
-import {useTranslations} from 'next-intl';
-import Header from '@/components/Header';
-import HeroSlider from '@/components/HeroSlider';
-import AboutSection from '@/components/AboutSection';
-import ServicesSection from '@/components/ServicesSection';
-import AppointmentFormSection from '@/components/AppointmentFormSection';
-import BeforeAfterSlider from '@/components/BeforeAfterSlider';
-import BlogSection from '@/components/BlogSection';
-import Footer from '@/components/Footer';
+import DemoHeader from "@/components/demo/DemoHeader";
+import DemoFooter from "@/components/demo/DemoFooter";
+import BranchAppointmentForm from "@/components/demo/BranchAppointmentForm";
+import FaqList from "@/components/demo/FaqList";
+import BranchHeroSlider from "@/components/demo/BranchHeroSlider";
+import { CorporateHero, BrandStory, SharedStandards, BranchExplorer, CallBand } from "@/components/demo/CorporateHome";
+import { dt } from "@/components/demo/demoText";
+import BlogSection from "@/components/BlogSection";
+import InstagramSection from "@/components/InstagramSection";
 
-// A/B Test Premium Components
-import TechnologySection from '@/components/TechnologySection';
-import PremiumStats from '@/components/PremiumStats';
-import WhyChooseUsSection from '@/components/WhyChooseUsSection';
-import FAQSection from '@/components/FAQSection';
-
-export default function HomePage() {
-  const t = useTranslations('Hero');
-
+// Kurum ana sayfası: dört branşın kapısı.
+// (Eski göz ana sayfasının içeriği /goz sayfasına taşındı.)
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const T = dt(locale);
   return (
     <main className="min-h-screen flex flex-col bg-white">
-      <Header />
-      <HeroSlider />
-      {/* About Section */}
-      <AboutSection />
-
-
-      {/* OLD: Normal Services */}
-      <ServicesSection />
-
-      {/* Appointment Form Right Below Services */}
-      <AppointmentFormSection />
-
-      {/* Neden Megagöz Tabs */}
-      <WhyChooseUsSection />
-
-      {/* NEW: Ticker Stats (A/B Test) */}
-      <PremiumStats />
-
-      {/* BEFORE / AFTER */}
-      <BeforeAfterSlider />
-
-      <TechnologySection />
-
-      <BlogSection />
-      <FAQSection />
-      <Footer />
+      <DemoHeader />
+      <BranchHeroSlider />
+      <CorporateHero />
+      <BrandStory />
+      <BranchAppointmentForm source="Kurum Ana Sayfası Randevu Formu" title={T.corporateFormTitle} text={T.corporateFormText} />
+      <SharedStandards />
+      <BranchExplorer />
+      <CallBand />
+      <BlogSection locale={locale} tone="white" />
+      <InstagramSection locale={locale} />
+      <FaqList items={T.corporateFaq} title={T.corporateFaqTitle} text={T.corporateFaqText} tone="dark" />
+      <DemoFooter />
     </main>
   );
 }

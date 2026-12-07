@@ -10,7 +10,7 @@ import "swiper/css/effect-fade";
 import { ArrowRight, CalendarCheck } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { useLocale } from "next-intl";
-import { getBranches } from "@/data/branches";
+import { getBranches, branchHref } from "@/data/branches";
 import { dt } from "./demoText";
 import BranchIcon from "./BranchIcon";
 
@@ -79,7 +79,7 @@ export default function BranchHeroSlider() {
                     <p className="text-gray-200 text-[14px] min-[390px]:text-[15px] sm:text-lg lg:text-xl font-light leading-relaxed max-w-[600px] mb-6 sm:mb-8 drop-shadow-md line-clamp-4 sm:line-clamp-none">{b.heroText}</p>
                     <div className="flex flex-col sm:flex-row gap-3">
                       <Link
-                        href={{ pathname: "/demo/[brans]", params: { brans: b.slug } }}
+                        href={branchHref(b.id)}
                         className="flex items-center justify-center gap-2.5 bg-[#ecbb3f] hover:bg-[#d6a529] text-[#162f5d] font-black text-[13px] tracking-widest uppercase h-[54px] px-7 rounded-lg shadow-lg shadow-[#ecbb3f]/25 transition-colors"
                       >
                         {T.exploreBranch(b.shortName)} <ArrowRight size={17} />

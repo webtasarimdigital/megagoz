@@ -1,69 +1,56 @@
-import { MetadataRoute } from 'next';
-import { TREATMENTS_DATA } from '@/data/treatments';
+import { MetadataRoute } from "next";
+import { TREATMENTS_DATA } from "@/data/treatments";
+import { getBranches, branchHref, serviceHref, type ServiceBranchId } from "@/data/branches";
+import { getPosts } from "@/data/blog";
+import { DOCTORS } from "@/data/doctors";
+import { getPathname } from "@/i18n/navigation";
 
-const baseUrl = 'https://megagoz.com'; // Kendi yayın alacağınız domain ile değiştirebilirsiniz
+const baseUrl = "https://www.megagoz.com";
+type Href = Parameters<typeof getPathname>[0]["href"];
+type Entry = MetadataRoute.Sitemap[number];
+
+/** Bir sayfanın TR ve EN adreslerini (hreflang alternatifleriyle) üretir */
+function entry(href: Href | ((l: "tr" | "en") => Href), priority: number, changeFrequency: Entry["changeFrequency"] = "monthly"): Entry {
+  const url = (l: "tr" | "en") => baseUrl + getPathname({ href: typeof href === "function" ? href(l) : href, locale: l });
+  return {
+    url: url("tr"),
+    lastModified: new Date(),
+    changeFrequency,
+    priority,
+    alternates: { languages: { tr: url("tr"), en: url("en") } },
+  };
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const locales = ['tr', 'en'];
-
-  // Statik Sayfalar
-  const staticRoutes = [
-    '',
-    '/hakkimizda',
-    '/iletisim',
-    '/doktorlar',
-    '/kvkk',
-    '/anlasmali-kurumlar',
-    '/galeri',
-    '/blog',
+  const pages: Entry[] = [
+    entry("/", 1, "weekly"),
+    ...(["/hakkimizda", "/iletisim", "/doktorlar", "/anlasmali-kurumlar", "/galeri", "/videolar", "/akilli-lensler", "/tedaviler", "/kvkk"] as const).map((p) =>
+      entry(p, p === "/kvkk" ? 0.3 : 0.7),
+    ),
+    entry("/blog", 0.7, "weekly"),
   ];
 
-  const routes = locales.flatMap((locale) => {
-    return staticRoutes.map((route) => ({
-      url: `${baseUrl}/${locale}${route}`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: route === '' ? 1 : 0.8,
-    }));
-  });
+  // Branş ana sayfaları ve hizmet sayfaları
+  const branches = getBranches("tr").flatMap((b) => [
+    entry(branchHref(b.id), 0.9, "weekly"),
+    ...(b.id === "goz" ? [] : b.services.map((s) => entry(serviceHref(b.id as ServiceBranchId, s.slug), 0.8))),
+  ]);
 
-  // Dinamik Tedavi Kategorileri ve Tedavi Detay Sayfaları
-  const treatmentRoutes = locales.flatMap((locale) => {
-    return TREATMENTS_DATA.flatMap((category) => {
-      
-      const categoryRoutes = [{
-        url: `${baseUrl}/${locale}/tedaviler/${category.id}`,
-        lastModified: new Date(),
-        changeFrequency: 'monthly' as const,
-        priority: 0.8,
-      }];
+  // Göz tedavileri
+  const treatments = TREATMENTS_DATA.flatMap((c) => [
+    entry((l) => ({ pathname: "/tedaviler/[category]", params: { category: c.slug[l] } }), 0.8),
+    ...c.items.map((i) =>
+      entry((l) => ({ pathname: "/tedaviler/[category]/[slug]", params: { category: c.slug[l], slug: typeof i.slug === "string" ? i.slug : i.slug[l] } }), 0.8),
+    ),
+  ]);
 
-      const itemRoutes = category.items.map((item) => ({
-        url: `${baseUrl}/${locale}/tedaviler/${category.id}/${item.slug}`,
-        lastModified: new Date(),
-        changeFrequency: 'monthly' as const,
-        priority: 0.9,
-      }));
+  // Blog yazıları (TR ve EN aynı id ile eşleşir)
+  const en = getPosts("en");
+  const blog = getPosts("tr").map((p) =>
+    entry((l) => ({ pathname: "/blog/[slug]", params: { slug: l === "tr" ? p.slug : en.find((x) => x.id === p.id)!.slug } }), 0.6),
+  );
 
-      return [...categoryRoutes, ...itemRoutes];
-    });
-  });
+  const doctors = DOCTORS.map((d) => entry({ pathname: "/doktorlar/[slug]", params: { slug: d.slug } }, 0.6));
 
-  // Bilinen Blog Yazıları (Gelecekte CMS'e bağlanırsa burası da dinamikleşebilir)
-  const blogSlugs = [
-    'lazer-goz-ameliyati-goz-cizdirme-nedir',
-    'goz-rengi-degistirmek-mumkun-mu',
-    'katarakt-cerrahisinde-goz-ici-akilli-lens-devrimi'
-  ];
-
-  const blogRoutes = locales.flatMap((locale) => {
-    return blogSlugs.map((slug) => ({
-      url: `${baseUrl}/${locale}/blog/${slug}`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
-    }));
-  });
-
-  return [...routes, ...treatmentRoutes, ...blogRoutes];
+  return [...pages, ...branches, ...treatments, ...blog, ...doctors];
 }

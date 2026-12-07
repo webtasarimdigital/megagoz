@@ -1,7 +1,7 @@
 import { Link } from "@/i18n/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { useLocale } from "next-intl";
-import { getBranches, type BranchId } from "@/data/branches";
+import { getBranches, type BranchId, branchHref } from "@/data/branches";
 import { dt } from "./demoText";
 import BranchIcon from "./BranchIcon";
 
@@ -25,7 +25,7 @@ export default function OtherBranches({ current }: { current: BranchId }) {
               {T.otherBranches[0]} <span className="text-[#ecbb3f]">{T.otherBranches[1]}</span>
             </h2>
           </div>
-          <Link href="/demo" className="text-white/70 hover:text-[#ecbb3f] font-bold text-sm tracking-widest uppercase transition-colors">
+          <Link href="/" className="text-white/70 hover:text-[#ecbb3f] font-bold text-sm tracking-widest uppercase transition-colors">
             {T.allBranches}
           </Link>
         </div>
@@ -34,7 +34,7 @@ export default function OtherBranches({ current }: { current: BranchId }) {
           {others.map((b) => (
             <Link
               key={b.id}
-              href={{ pathname: "/demo/[brans]", params: { brans: b.slug } }}
+              href={branchHref(b.id)}
               className="group relative h-[300px] md:h-[360px] rounded-[24px] overflow-hidden flex flex-col justify-end border border-white/5 shadow-2xl transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(236,187,63,0.15)]"
             >
               <img src={b.image} alt={b.imageAlt} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />

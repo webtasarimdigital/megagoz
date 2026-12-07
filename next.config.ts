@@ -7,16 +7,26 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  // Demo sayfaları arama motorlarına kapalı (sayfadaki <meta robots> etiketine ek güvence).
-  // robots.txt'te Disallow EDİLMEZ: aksi hâlde Google noindex'i göremez.
-  async headers() {
-    const noindex = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
-    return [
-      { source: "/demo", headers: noindex },
-      { source: "/demo/:path*", headers: noindex },
-      { source: "/:locale(tr|en)/demo", headers: noindex },
-      { source: "/:locale(tr|en)/demo/:path*", headers: noindex },
+  // Çok branşlı yapı canlıya alındı: eski /demo adresleri kalıcı (301) olarak yeni adreslere gider.
+  async redirects() {
+    const en: Record<string, string> = { goz: "eye-health", "medikal-estetik": "medical-aesthetics", "sac-ekimi": "hair-transplant", dis: "dental" };
+    const rules = [
+      { source: "/demo", destination: "/" },
+      { source: "/demo/yapi", destination: "/" },
+      { source: "/en/demo", destination: "/en" },
+      { source: "/en/demo/yapi", destination: "/en" },
+      { source: "/tr/demo", destination: "/" },
+      { source: "/tr/demo/:path*", destination: "/demo/:path*" },
     ];
+    for (const [tr, enSlug] of Object.entries(en)) {
+      rules.push({ source: `/demo/${tr}`, destination: `/${tr}` });
+      rules.push({ source: `/en/demo/${tr}`, destination: `/en/${enSlug}` });
+      if (tr !== "goz") {
+        rules.push({ source: `/demo/${tr}/:hizmet`, destination: `/${tr}/:hizmet` });
+        rules.push({ source: `/en/demo/${tr}/:hizmet`, destination: `/en/${enSlug}/:hizmet` });
+      }
+    }
+    return rules.map((r) => ({ ...r, permanent: true }));
   },
 };
 

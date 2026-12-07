@@ -1,7 +1,7 @@
 import { useLocale } from "next-intl";
 import { use } from "react";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import Header from "@/components/demo/DemoHeader";
+import Footer from "@/components/demo/DemoFooter";
 import { Link } from "@/i18n/navigation";
 import { ArrowRight, ArrowLeft } from "lucide-react";
 import Image from "next/image";
@@ -22,7 +22,7 @@ export default function CategoryPage({ params }: { params: Promise<{ locale: str
 
   return (
     <main className="min-h-screen flex flex-col bg-[#F8FAFC]">
-      <Header />
+      <Header activeBranch="goz" />
       
       {/* Category Hero Section */}
       <div className="relative w-full h-[60vh] min-h-[500px] flex items-end pb-16 pt-32 shrink-0">

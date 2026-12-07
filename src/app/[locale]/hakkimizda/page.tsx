@@ -1,8 +1,8 @@
 import { useTranslations, useLocale } from "next-intl";
 import Image from "next/image";
 import { CheckCircle2, Eye, Shield, HeartHandshake, Award } from "lucide-react";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import Header from "@/components/demo/DemoHeader";
+import Footer from "@/components/demo/DemoFooter";
 
 export default function AboutPage() {
   const t = useTranslations("Navigation");

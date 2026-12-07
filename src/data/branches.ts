@@ -1,9 +1,9 @@
 // ─────────────────────────────────────────────────────────────
-// MegaGöz çok branşlı yapı — branş verileri (DEMO)
+// MegaGöz çok branşlı yapı — branş verileri
 // Göz branşının hizmetleri mevcut TREATMENTS_DATA'dan gelir;
 // diğer branşların hizmetleri burada tanımlıdır.
-// Not: Görseller demo amaçlı Unsplash'tan gelir, yayına alınmadan
-// önce kurumun kendi çekimleriyle değiştirilmelidir. Tıbbi metinler
+// Not: Yeni branş görselleri Unsplash (ücretsiz lisans) kaynaklıdır; kurumun kendi çekimleri
+// hazır olduğunda bu dosyadaki adresler değiştirilebilir. Tıbbi metinler
 // genel bilgilendirme amaçlıdır ve hekim onayından geçmelidir.
 // ─────────────────────────────────────────────────────────────
 
@@ -15,6 +15,8 @@ export interface BranchService {
   slug: string;
   title: string;
   excerpt: string;
+  /** Hizmet detay sayfası görseli (her hizmette farklı) */
+  image?: string;
   /** Detay sayfası içerik bölümleri */
   body: { heading: string; text: string }[];
   /** Kimler için uygundur — madde listesi */
@@ -44,6 +46,10 @@ export interface Branch {
   image: string;
   imageAlt: string;
   secondaryImage: string;
+  /** Bölüm görselleri — aynı görselin sayfada tekrar etmemesi için ayrı ayrı tanımlıdır */
+  introImage: string;
+  servicesImage: string;
+  highlightsImage: string;
   /** Branş sayfası hero slaytları (orijinal göz hero'su ile aynı yapı) */
   slides: { image: string; title: string; sub: string }[];
   /** Branş tanıtım bölümü */
@@ -75,6 +81,9 @@ export const BRANCHES: Branch[] = [
     image: "/images/slide2.webp",
     imageAlt: "MegaGöz göz muayenesi",
     secondaryImage: "/images/megagoz-katarakt-tedavisi.webp",
+    introImage: "/images/megagoz-katarakt-tedavisi.webp",
+    servicesImage: "/images/megagoz-lazer-tedavisi,.webp",
+    highlightsImage: "/images/megagoz-kornea-tedavisi.webp",
     slides: [
       { image: "/images/slide1.webp", title: "HEPSİ TEK ÇATI ALTINDA", sub: "KİŞİYE ÖZEL PLANLAMA" },
       { image: "/images/slide2.webp", title: "GÖZ SAĞLIĞINIZ EMİN ELLERDE", sub: "İLERİ TANI VE TEDAVİ OLANAKLARIYLA" },
@@ -132,10 +141,13 @@ export const BRANCHES: Branch[] = [
     icon: "Sparkles",
     image: u("photo-1552693673-1bf958298935"),
     imageAlt: "Medikal estetik cilt bakımı uygulaması",
-    secondaryImage: u("photo-1728727267814-792db55ce678", 1200),
+    secondaryImage: u("photo-1759262151080-e05ba1c6294f", 1200),
+    introImage: u("photo-1785860855601-58107d722164", 1200),
+    servicesImage: u("photo-1785861378703-1c991c4548ef", 1200),
+    highlightsImage: u("photo-1648775507324-b48dd3791fa5", 1200),
     slides: [
       { image: u("photo-1552693673-1bf958298935", 2200), title: "HEKİM DEĞERLENDİRMESİYLE", sub: "KİŞİYE ÖZEL MEDİKAL ESTETİK" },
-      { image: u("photo-1728727267814-792db55ce678", 2200), title: "BOTOKS VE DOLGU", sub: "YÜZ YAPINIZA GÖRE PLANLAMA" },
+      { image: u("photo-1746708810803-722593e53772", 2200), title: "BOTOKS VE DOLGU", sub: "YÜZ YAPINIZA GÖRE PLANLAMA" },
       { image: u("photo-1713085085470-fba013d67e65", 2200), title: "CİLT YENİLEME", sub: "CİLT ANALİZİNE DAYALI PROTOKOLLER" },
     ],
     intro: {
@@ -154,6 +166,7 @@ export const BRANCHES: Branch[] = [
     services: [
       {
         slug: "botoks",
+        image: u("photo-1761819921052-2c34973e012c", 1600),
         title: "Botoks",
         excerpt: "Mimik çizgilerini yumuşatan, doğal ifadeyi koruyan uygulama.",
         duration: "15–20 dk",
@@ -175,6 +188,7 @@ export const BRANCHES: Branch[] = [
       },
       {
         slug: "dolgu",
+        image: u("photo-1746017062285-13c77e29fc25", 1600),
         title: "Dolgu Uygulamaları",
         excerpt: "Dudak, elmacık ve çene hattında hacim ve denge.",
         duration: "30–45 dk",
@@ -196,6 +210,7 @@ export const BRANCHES: Branch[] = [
       },
       {
         slug: "mezoterapi",
+        image: u("photo-1598300188480-626f2f79ab8d", 1600),
         title: "Mezoterapi",
         excerpt: "Cildin ihtiyaç duyduğu vitamin ve aktiflerin doğrudan uygulanması.",
         duration: "30 dk",
@@ -215,6 +230,7 @@ export const BRANCHES: Branch[] = [
       },
       {
         slug: "prp",
+        image: u("photo-1731355771418-f10ab62c9f86", 1600),
         title: "PRP",
         excerpt: "Kişinin kendi kanından elde edilen plazma ile cilt yenileme.",
         duration: "45 dk",
@@ -234,6 +250,7 @@ export const BRANCHES: Branch[] = [
       },
       {
         slug: "cilt-yenileme",
+        image: u("photo-1570172619644-dfd03ed5d881", 1600),
         title: "Cilt Yenileme",
         excerpt: "Leke, gözenek ve ton eşitsizliğine yönelik protokoller.",
         duration: "45–60 dk",
@@ -253,6 +270,7 @@ export const BRANCHES: Branch[] = [
       },
       {
         slug: "ip-askilama",
+        image: u("photo-1785861084191-3600dfc2a6d6", 1600),
         title: "İp Askılama",
         excerpt: "Cerrahi olmadan yüz ve boyun hattında toparlanma.",
         duration: "45–60 dk",
@@ -306,13 +324,16 @@ export const BRANCHES: Branch[] = [
       "Hekim kontrolünde planlanan FUE ve DHI saç ekimi, sakal ve kaş ekimi ile saç dökülmesine yönelik destek tedavileri. Greftlerin yerleşimi saç yapınıza göre planlanır.",
     accent: "#c9a27e",
     icon: "Feather",
-    image: u("photo-1643837833100-8b2ebd7127bc"),
+    image: u("photo-1562004760-aceed7bb0fe3"),
     imageAlt: "Saç ekimi öncesi saçlı deri değerlendirmesi",
-    secondaryImage: u("photo-1512663150964-d8f43c899f76", 1200),
+    secondaryImage: u("photo-1733685373279-a10ac3f255e7", 1200),
+    introImage: u("photo-1633179963355-44f57f194d54", 1200),
+    servicesImage: u("photo-1638663188385-9783df89454a", 1200),
+    highlightsImage: u("photo-1773078280516-df823e1c9d78", 1200),
     slides: [
-      { image: u("photo-1643837833100-8b2ebd7127bc", 2200), title: "SAÇ ÇİZGİNİZ SİZE ÖZEL", sub: "HEKİM KONTROLÜNDE SAÇ EKİMİ" },
-      { image: u("photo-1785860420936-b4f8bb4de5e1", 2200), title: "FUE VE DHI SAÇ EKİMİ", sub: "DOĞAL VE KALICI SONUÇ" },
-      { image: u("photo-1512663150964-d8f43c899f76", 2200), title: "SAKAL VE KAŞ EKİMİ", sub: "YÜZÜNÜZE UYGUN TASARIM" },
+      { image: u("photo-1562004760-aceed7bb0fe3", 2200), title: "SAÇ ÇİZGİNİZ SİZE ÖZEL", sub: "HEKİM KONTROLÜNDE SAÇ EKİMİ" },
+      { image: u("photo-1733685373279-a10ac3f255e7", 2200), title: "FUE VE DHI SAÇ EKİMİ", sub: "DOĞAL VE KALICI SONUÇ" },
+      { image: u("photo-1652197468543-8bdff2c1247e", 2200), title: "SAKAL VE KAŞ EKİMİ", sub: "YÜZÜNÜZE UYGUN TASARIM" },
     ],
     intro: {
       title: ["Her ekim,", "bir planla başlar."],
@@ -330,6 +351,7 @@ export const BRANCHES: Branch[] = [
     services: [
       {
         slug: "fue-sac-ekimi",
+        image: u("photo-1678015959989-7a1b53ed37aa", 1600),
         title: "FUE Saç Ekimi",
         excerpt: "Greftlerin tek tek alınıp açılan kanallara yerleştirildiği yöntem.",
         duration: "6–8 saat",
@@ -351,6 +373,7 @@ export const BRANCHES: Branch[] = [
       },
       {
         slug: "dhi-sac-ekimi",
+        image: u("photo-1635276298514-2c8f4e481428", 1600),
         title: "DHI Saç Ekimi",
         excerpt: "Choi kalemiyle kanal açmadan, sık ve yönlü ekim.",
         duration: "6–8 saat",
@@ -370,6 +393,7 @@ export const BRANCHES: Branch[] = [
       },
       {
         slug: "sakal-ekimi",
+        image: u("photo-1637334673001-a2120b0b2326", 1600),
         title: "Sakal ve Bıyık Ekimi",
         excerpt: "Seyrek ya da boş bölgelerde doğal sakal hattı.",
         duration: "4–5 saat",
@@ -389,6 +413,7 @@ export const BRANCHES: Branch[] = [
       },
       {
         slug: "kas-ekimi",
+        image: u("photo-1777521778743-d152c0404e32", 1600),
         title: "Kaş Ekimi",
         excerpt: "Yüz ifadenize uygun kaş tasarımı.",
         duration: "2–3 saat",
@@ -408,6 +433,7 @@ export const BRANCHES: Branch[] = [
       },
       {
         slug: "kadin-sac-ekimi",
+        image: u("photo-1769029257460-7052dc5c1731", 1600),
         title: "Kadın Saç Ekimi",
         excerpt: "Traşsız teknikle, saç çizgisi ve tepe bölgesinde.",
         duration: "5–7 saat",
@@ -427,6 +453,7 @@ export const BRANCHES: Branch[] = [
       },
       {
         slug: "sac-mezoterapisi-prp",
+        image: u("photo-1785860458107-5be1a99d4188", 1600),
         title: "Saç Mezoterapisi & PRP",
         excerpt: "Saç dökülmesini yavaşlatan ve kökleri güçlendiren destek.",
         duration: "30 dk",
@@ -482,11 +509,14 @@ export const BRANCHES: Branch[] = [
     icon: "Smile",
     image: u("photo-1663755489920-5e09f66d011a"),
     imageAlt: "Diş hekimi muayenesi",
-    secondaryImage: u("photo-1629909613654-28e377c37b09", 1200),
+    secondaryImage: u("photo-1598256989800-fe5f95da9787", 1200),
+    introImage: u("photo-1606811841689-23dfddce3e95", 1200),
+    servicesImage: u("photo-1600170311833-c2cf5280ce49", 1200),
+    highlightsImage: u("photo-1588776814546-1ffcf47267a5", 1200),
     slides: [
       { image: u("photo-1663755489920-5e09f66d011a", 2200), title: "KENDİNDEN EMİN GÜLÜŞLER", sub: "DİJİTAL PLANLAMA İLE" },
       { image: u("photo-1629909613654-28e377c37b09", 2200), title: "İMPLANT TEDAVİSİ", sub: "DOĞAL DİŞ KONFORU" },
-      { image: u("photo-1777331903190-341a3dd0441b", 2200), title: "GÜLÜŞ TASARIMI", sub: "YÜZÜNÜZE UYUMLU ESTETİK" },
+      { image: u("photo-1617812191081-2a24e3f30e45", 2200), title: "GÜLÜŞ TASARIMI", sub: "YÜZÜNÜZE UYUMLU ESTETİK" },
     ],
     intro: {
       title: ["Her gülüş için", "dijital planlama."],
@@ -504,6 +534,7 @@ export const BRANCHES: Branch[] = [
     services: [
       {
         slug: "implant",
+        image: u("photo-1787303856266-8c4f0b61ecf1", 1600),
         title: "İmplant Tedavisi",
         excerpt: "Eksik dişler için sabit bir tedavi seçeneği.",
         duration: "Diş başına 30–60 dk",
@@ -525,6 +556,7 @@ export const BRANCHES: Branch[] = [
       },
       {
         slug: "gulus-tasarimi",
+        image: u("photo-1489278353717-f64c6ee8a4d2", 1600),
         title: "Gülüş Tasarımı",
         excerpt: "Yüz hatlarınıza uyumlu, dijital olarak planlanan gülüş.",
         duration: "Seans başına 60–90 dk",
@@ -544,6 +576,7 @@ export const BRANCHES: Branch[] = [
       },
       {
         slug: "zirkonyum-lamina",
+        image: u("photo-1677026010083-78ec7f1b84ed", 1600),
         title: "Zirkonyum & Lamina",
         excerpt: "Estetik kaplamalarla renk ve form düzeltmesi.",
         duration: "Seans başına 60 dk",
@@ -563,6 +596,7 @@ export const BRANCHES: Branch[] = [
       },
       {
         slug: "ortodonti",
+        image: u("photo-1609840114035-3c981b782dfe", 1600),
         title: "Ortodonti & Şeffaf Plak",
         excerpt: "Teller veya şeffaf plaklarla diş dizilimi.",
         duration: "Kontrol başına 20–30 dk",
@@ -582,6 +616,7 @@ export const BRANCHES: Branch[] = [
       },
       {
         slug: "dis-beyazlatma",
+        image: u("photo-1654373535457-383a0a4d00f9", 1600),
         title: "Diş Beyazlatma",
         excerpt: "Hekim kontrolünde ofis tipi diş beyazlatma.",
         duration: "60 dk",
@@ -601,6 +636,7 @@ export const BRANCHES: Branch[] = [
       },
       {
         slug: "cocuk-dis-hekimligi",
+        image: u("photo-1606811971618-4486d14f3f99", 1600),
         title: "Çocuk Diş Hekimliği",
         excerpt: "Çocuklara özel, korkutmayan ilk diş deneyimi.",
         duration: "30 dk",
@@ -663,9 +699,37 @@ export function getBranches(locale?: string): Branch[] {
 
 export const getBranch = (slug: string, locale?: string) => getBranches(locale).find((b) => b.slug === slug);
 
-/** Kurum geneli görseller (demo) */
+/** Kurum geneli görseller */
 export const CORPORATE_IMAGES = {
   interior: "/images/megagoz-clinic-interior.webp",
   building: "/images/megagoz.webp",
   consultation: u("photo-1777331903190-341a3dd0441b", 1400),
 };
+
+/* ─────────────────────────────────────────────────────────────
+ * Adresler
+ * Branş ana sayfaları kök dizindedir (/goz, /medikal-estetik, /sac-ekimi, /dis).
+ * Göz tedavileri mevcut /tedaviler/... adreslerinde kalır; diğer branşların
+ * hizmet sayfaları /<branş>/<hizmet> şeklindedir.
+ * ───────────────────────────────────────────────────────────── */
+export const BRANCH_PATHS = {
+  goz: "/goz",
+  "medikal-estetik": "/medikal-estetik",
+  "sac-ekimi": "/sac-ekimi",
+  dis: "/dis",
+} as const;
+
+export type ServiceBranchId = Exclude<BranchId, "goz">;
+
+const SERVICE_PATHS = {
+  "medikal-estetik": "/medikal-estetik/[hizmet]",
+  "sac-ekimi": "/sac-ekimi/[hizmet]",
+  dis: "/dis/[hizmet]",
+} as const;
+
+export const branchHref = (id: BranchId) => BRANCH_PATHS[id];
+
+export const serviceHref = (id: ServiceBranchId, hizmet: string) => ({
+  pathname: SERVICE_PATHS[id],
+  params: { hizmet },
+});

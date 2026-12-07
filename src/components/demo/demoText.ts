@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-// Demo arayüz metinleri (TR / EN).
+// Site arayüz metinleri (TR / EN).
 // Branş ve hizmet içerikleri src/data/branches(.en).ts'tedir.
 // ─────────────────────────────────────────────────────────────
 
@@ -12,9 +12,13 @@ const tr = {
   home: "Ana Sayfa",
   corporate: "Kurumsal",
   blog: "Blog",
+  doctors: "Doktorlarımız",
+  videos: "Videolar",
   contact: "İletişim",
   corporateLinks: [
     { name: "Hakkımızda", href: "/hakkimizda" },
+    { name: "Doktorlarımız", href: "/doktorlar" },
+    { name: "Videolar", href: "/videolar" },
     { name: "Anlaşmalı Kurumlar", href: "/anlasmali-kurumlar" },
     { name: "MegaGöz Galeri", href: "/galeri" },
     { name: "İş Başvurusu", href: "/is-basvurusu" },
@@ -195,9 +199,13 @@ const en: Dict = {
   home: "Home",
   corporate: "Corporate",
   blog: "Blog",
+  doctors: "Our Doctors",
+  videos: "Videos",
   contact: "Contact",
   corporateLinks: [
     { name: "About Us", href: "/hakkimizda" },
+    { name: "Our Doctors", href: "/doktorlar" },
+    { name: "Videos", href: "/videolar" },
     { name: "Partner Institutions", href: "/anlasmali-kurumlar" },
     { name: "MegaGöz Gallery", href: "/galeri" },
     { name: "Careers", href: "/is-basvurusu" },

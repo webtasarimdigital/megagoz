@@ -75,12 +75,17 @@ export default function FloatingActions() {
         >
           <div className="bg-[#162f5d] flex-1 w-full flex flex-col items-center justify-center border-b border-white/10 relative">
             {/* Close Button */}
-            <button 
+            {/* Buton içinde buton geçersiz HTML olduğundan (hydration hatası) span kullanılır */}
+            <span
+              role="button"
+              tabIndex={0}
+              aria-label={locale === "en" ? "Hide" : "Gizle"}
               onClick={(e) => { e.preventDefault(); e.stopPropagation(); setIsWidgetClosed(true); }}
+              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); setIsWidgetClosed(true); } }}
               className="absolute top-1 left-1 md:top-1.5 md:left-1.5 text-white/50 hover:text-white transition-colors bg-black/20 hover:bg-red-500 rounded-full p-1 z-50"
             >
                <X size={12} className="md:w-[14px] md:h-[14px]" />
-            </button>
+            </span>
 
             <div className="relative w-10 h-10 md:w-12 md:h-12 flex items-center justify-center -mt-1 md:mt-0">
               <svg className="absolute inset-0 w-full h-full text-white/80" viewBox="0 0 100 100">

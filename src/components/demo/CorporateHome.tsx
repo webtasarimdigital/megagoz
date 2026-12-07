@@ -5,7 +5,7 @@ import { motion, AnimatePresence, type Variants } from "framer-motion";
 import { useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { ArrowRight, ArrowUpRight, FolderHeart, Stethoscope, ShieldCheck, Handshake, Phone } from "lucide-react";
-import { getBranches, type BranchId } from "@/data/branches";
+import { getBranches, type BranchId, branchHref, serviceHref, type ServiceBranchId } from "@/data/branches";
 import { TREATMENTS_DATA } from "@/data/treatments";
 import BranchIcon from "./BranchIcon";
 import { dt } from "./demoText";
@@ -47,7 +47,7 @@ export function CorporateHero() {
           {BRANCHES.map((b, i) => (
             <motion.div key={b.id} variants={item}>
               <Link
-                href={{ pathname: "/demo/[brans]", params: { brans: b.slug } }}
+                href={branchHref(b.id)}
                 className="group relative h-[260px] sm:h-[380px] xl:h-[460px] flex flex-col justify-end overflow-hidden rounded-[24px] bg-[#162f5d] shadow-[0_20px_50px_rgba(22,47,93,0.18)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_25px_60px_rgba(22,47,93,0.28)]"
               >
                 <img src={b.image} alt={b.imageAlt} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
@@ -187,7 +187,7 @@ export function BranchExplorer() {
   const services =
     b.id === "goz"
       ? TREATMENTS_DATA.slice(0, 6).map((c) => ({ k: c.id, t: c.title[locale], d: c.items[0]?.excerpt[locale] ?? "", href: { pathname: "/tedaviler/[category]", params: { category: c.slug[locale] } } }))
-      : b.services.slice(0, 6).map((s) => ({ k: s.slug, t: s.title, d: s.excerpt, href: { pathname: "/demo/[brans]/[hizmet]", params: { brans: b.slug, hizmet: s.slug } } }));
+      : b.services.slice(0, 6).map((s) => ({ k: s.slug, t: s.title, d: s.excerpt, href: serviceHref(b.id as ServiceBranchId, s.slug) }));
 
   return (
     <section className="relative bg-[#f8fafc] py-24 lg:py-32 w-full overflow-hidden">
@@ -235,7 +235,7 @@ export function BranchExplorer() {
                 <p className="text-[11px] font-black tracking-[0.2em] uppercase mb-2" style={{ color: b.accent }}>MegaGöz {b.shortName}</p>
                 <h3 className="text-3xl font-black text-white tracking-tight mb-3">{b.name}</h3>
                 <p className="text-gray-300 text-[15px] leading-relaxed mb-6 max-w-md">{b.heroText}</p>
-                <Link href={{ pathname: "/demo/[brans]", params: { brans: b.slug } }} className="inline-flex items-center gap-3 bg-[#ecbb3f] hover:bg-[#d6a529] text-[#162f5d] font-black text-[13px] tracking-widest uppercase h-[50px] px-6 rounded-lg transition-colors">
+                <Link href={branchHref(b.id)} className="inline-flex items-center gap-3 bg-[#ecbb3f] hover:bg-[#d6a529] text-[#162f5d] font-black text-[13px] tracking-widest uppercase h-[50px] px-6 rounded-lg transition-colors">
                   {T.branchHomePage(b.shortName)} <ArrowRight size={17} />
                 </Link>
               </div>

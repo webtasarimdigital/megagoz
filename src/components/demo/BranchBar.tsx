@@ -1,7 +1,7 @@
 import { Link } from "@/i18n/navigation";
 import { ChevronRight, Home } from "lucide-react";
 import { useLocale } from "next-intl";
-import { getBranches, type BranchId } from "@/data/branches";
+import { getBranches, type BranchId, branchHref } from "@/data/branches";
 import { dt } from "./demoText";
 
 /**
@@ -17,13 +17,13 @@ export default function BranchBar({ branchId, trail }: { branchId: BranchId; tra
     <div className="w-full bg-[#f4f6fa] border-b border-gray-200/70">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-[52px] flex items-center justify-between gap-4">
         <nav aria-label="breadcrumb" className="flex items-center gap-1.5 text-[13px] font-semibold text-gray-500 min-w-0">
-          <Link href="/demo" className="flex items-center gap-1.5 hover:text-[#162f5d] transition-colors shrink-0">
+          <Link href="/" className="flex items-center gap-1.5 hover:text-[#162f5d] transition-colors shrink-0">
             <Home size={14} /> <span className="hidden sm:inline">MegaGöz</span>
           </Link>
           <ChevronRight size={14} className="text-gray-300 shrink-0" />
           {trail ? (
             <>
-              <Link href={{ pathname: "/demo/[brans]", params: { brans: current.slug } }} className="hover:text-[#162f5d] transition-colors shrink-0">
+              <Link href={branchHref(current.id)} className="hover:text-[#162f5d] transition-colors shrink-0">
                 {current.shortName}
               </Link>
               <ChevronRight size={14} className="text-gray-300 shrink-0" />
@@ -41,7 +41,7 @@ export default function BranchBar({ branchId, trail }: { branchId: BranchId; tra
             return (
               <Link
                 key={b.id}
-                href={{ pathname: "/demo/[brans]", params: { brans: b.slug } }}
+                href={branchHref(b.id)}
                 className={`flex items-center gap-1.5 h-[30px] px-3 rounded-full text-[12px] font-bold transition-all border ${
                   on ? "bg-[#162f5d] text-white border-[#162f5d]" : "bg-white text-[#162f5d] border-gray-200 hover:border-[#ecbb3f]"
                 }`}

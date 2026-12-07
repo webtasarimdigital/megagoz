@@ -1,26 +1,7 @@
-import DemoHeader from "@/components/demo/DemoHeader";
-import DemoFooter from "@/components/demo/DemoFooter";
-import BranchAppointmentForm from "@/components/demo/BranchAppointmentForm";
-import FaqList from "@/components/demo/FaqList";
-import BranchHeroSlider from "@/components/demo/BranchHeroSlider";
-import { CorporateHero, BrandStory, SharedStandards, BranchExplorer, CallBand } from "@/components/demo/CorporateHome";
-import { dt } from "@/components/demo/demoText";
+import { permanentRedirect } from "next/navigation";
+import { getPathname } from "@/i18n/navigation";
 
-export default async function DemoCorporateHome({ params }: { params: Promise<{ locale: string }> }) {
+export default async function DemoRedirect({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  const T = dt(locale);
-  return (
-    <main className="min-h-screen flex flex-col bg-white">
-      <DemoHeader />
-      <BranchHeroSlider />
-      <CorporateHero />
-      <BrandStory />
-      <BranchAppointmentForm source="Kurum Ana Sayfası Randevu Formu" title={T.corporateFormTitle} text={T.corporateFormText} />
-      <SharedStandards />
-      <BranchExplorer />
-      <CallBand />
-      <FaqList items={T.corporateFaq} title={T.corporateFaqTitle} text={T.corporateFaqText} tone="dark" />
-      <DemoFooter />
-    </main>
-  );
+  permanentRedirect(getPathname({ href: "/", locale }));
 }
