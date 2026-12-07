@@ -54,7 +54,7 @@
   "about": {
     "title": "HAKKIMIZDA",
     "subtitle": "Sağlığınız ve Güzelliğiniz İçin Uzman Dokunuşu",
-    "description": "Megaeste olarak, uzman kadromuz ve en son teknoloji cihazlarımızla sağlık ve medikal estetik alanlarında profesyonel hizmet sunuyoruz. Yenilikçi yaklaşımlarımız ve hasta memnuniyeti odaklı vizyonumuzla güzelliğinize değer katmak için her zaman yanınızdayız.",
+    "description": "Megaeste olarak, uzman kadromuz ve modern cihazlarımızla sağlık ve medikal estetik alanlarında profesyonel hizmet sunuyoruz. Yenilikçi yaklaşımlarımız ve hasta memnuniyeti odaklı vizyonumuzla güzelliğinize değer katmak için her zaman yanınızdayız.",
     "button": "Daha Fazla Bilgi"
   },
   "services": {
@@ -63,7 +63,7 @@
   },
   "seo": {
     "title": "Megaeste | Saç Ekimi, Plastik Cerrahi ve Medikal Estetik Merkezi",
-    "description": "Megaeste olarak uzman kadromuz ve en son teknoloji cihazlarımızla sağlık, saç ekimi ve medikal estetik alanlarında profesyonel hizmet sunuyoruz."
+    "description": "Megaeste olarak uzman kadromuz ve modern cihazlarımızla sağlık, saç ekimi ve medikal estetik alanlarında profesyonel hizmet sunuyoruz."
   },
   "mobileNav": {
     "contact": "İletişim",
@@ -102,7 +102,7 @@
     }
   ],
   "footer": {
-    "description": "Megaeste olarak, uzman kadromuz ve en son teknoloji cihazlarımızla sağlık ve medikal estetik alanlarında profesyonel hizmet sunuyoruz.",
+    "description": "Megaeste olarak, uzman kadromuz ve modern cihazlarımızla sağlık ve medikal estetik alanlarında profesyonel hizmet sunuyoruz.",
     "corporate": "Kurumsal",
     "corporateLinks": ["Ana Sayfa", "Hakkımızda", "Hekimlerimiz", "Blog"],
     "services": "Hizmetlerimiz",

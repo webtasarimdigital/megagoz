@@ -114,7 +114,7 @@ export default function BeforeAfterSlider() {
           <div className="absolute inset-0 w-full h-full">
             <Image 
               src="/images/megagoz-tedavi-sonrasi.webp" 
-              alt={locale === 'en' ? 'After Treatment - Clear Vision' : 'Tedavi Sonrası Net Görüş'}
+              alt={locale === 'en' ? 'Clear vision (illustrative)' : 'Net görüş (temsili)'}
               fill
               className="object-cover pointer-events-none"
               priority
@@ -128,7 +128,7 @@ export default function BeforeAfterSlider() {
           >
             <Image 
               src="/images/megagoz-tedavi-oncesi.webp" 
-              alt={locale === 'en' ? 'Before Treatment - Blurry Vision' : 'Tedavi Öncesi Bulanık Görüş'}
+              alt={locale === 'en' ? 'Blurry vision (illustrative)' : 'Bulanık görüş (temsili)'}
               fill
               className="object-cover pointer-events-none"
             />

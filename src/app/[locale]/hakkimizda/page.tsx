@@ -164,8 +164,8 @@ export default function AboutPage() {
                  </h3>
                  <p className="text-gray-300 leading-relaxed text-lg mb-8 font-medium">
                    {locale === 'en' 
-                     ? 'Excellent results are guaranteed when the unique experience of our surgeons meets the smart equipment park in our clinic. The newest equipment reached by the medical world is used in Megagöz:'
-                     : 'Cerrahlarımızın eşsiz tecrübesi, kliniğimizdeki akıllı cihaz parkuruyla buluştuğunda mükemmel sonuçlar garantilenmektedir. Megagöz\'de tıp dünyasının ulaştığı en yeni ekipmanlar kullanılmaktadır:'}
+                     ? 'We aim for the best possible outcome when the unique experience of our surgeons meets the smart equipment park in our clinic. The newest equipment reached by the medical world is used in Megagöz:'
+                     : 'Cerrahlarımızın eşsiz tecrübesi, kliniğimizdeki akıllı cihaz parkuruyla buluştuğunda her hasta için en uygun sonuç hedeflenmektedir. Megagöz\'de tıp dünyasının ulaştığı en yeni ekipmanlar kullanılmaktadır:'}
                  </p>
                  <div className="space-y-6">
                     <div className="flex gap-4 items-start">
@@ -190,7 +190,7 @@ export default function AboutPage() {
                            {locale === 'en' ? 'Drop Anesthesia & Bladeless Laser (Femtosecond)' : 'Damla Anestezi & Bıçaksız Lazer (Femtosaniye)'}
                          </h4>
                          <p className="text-gray-400">
-                           {locale === 'en' ? 'Painless and sutureless operations in seconds, without the need for general or local needle anesthesia.' : 'Genel veya lokal iğneli anesteziye gerek kalmadan, saniyeler içinde ağrısız ve dikişsiz operasyonlar.'}
+                           {locale === 'en' ? 'Laser procedures under drop anaesthesia, without general anaesthesia or injections.' : 'Genel anestezi veya iğneli anesteziye gerek kalmadan, damla anestezi ile yapılan lazer işlemleri.'}
                          </p>
                        </div>
                     </div>

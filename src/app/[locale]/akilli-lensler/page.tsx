@@ -13,17 +13,17 @@ const content = {
   tr: {
     meta: {
       title: "Akıllı Lensler ile Gözlüğe Veda Edin | MegaGöz",
-      desc: "Ömür boyu kalıcı net görüş. Trifokal akıllı lensler ile uzak, orta ve yakın mesafede gözlük ihtiyacınızı tamamen ortadan kaldırın."
+      desc: "Trifokal akıllı lensler; uzak, orta ve yakın mesafede gözlük ihtiyacını azaltmayı hedefler. Uygunluk hekim muayenesiyle belirlenir."
     },
     hero: {
       badge: "AKILLI LENS",
       title: "Gözlüklere Veda Edin,\nNet Görüşe Merhaba!",
-      subtitle: "Akıllı Lens tedavisi ile uzak, orta ve yakın mesafelerde kusursuz görüşe sahip olun. Ömür boyu kalıcı çözüm ile dünyayı yeniden keşfedin.",
-      cta: "Ücretsiz Randevu Al",
+      subtitle: "Akıllı lens tedavisi; uzak, orta ve yakın mesafelerde gözlüğe bağımlılığı azaltmayı amaçlar. Size uygun lens, detaylı göz ölçümleri ve hekim muayenesiyle belirlenir.",
+      cta: "Randevu Al",
       stats: [
         { value: "10+", label: "Yıllık Tecrübe" },
         { value: "15dk", label: "Operasyon Süresi" },
-        { value: "%99", label: "Başarı Oranı" }
+        { value: "SGK", label: "Anlaşmalı Kurum" }
       ]
     },
     benefits: {
@@ -38,7 +38,7 @@ const content = {
         },
         {
           icon: <Clock className="w-8 h-8 text-[#dfa932]" />,
-          title: "Ömür Boyu Kalıcı",
+          title: "Kalıcı Mercek",
           desc: "Göz içine yerleştirilen mercek ömrünüz boyunca yapısını korur.",
           image: "/images/megagoz-clinic-interior.webp"
         },
@@ -81,12 +81,12 @@ const content = {
     hero: {
       badge: "SMART LENSES",
       title: "Say Goodbye to Glasses,\nHello to Clear Vision!",
-      subtitle: "Achieve flawless vision at distance, intermediate, and near distances with Smart Lens treatment. Rediscover the world with a permanent lifetime solution.",
-      cta: "Book Free Consultation",
+      subtitle: "Smart lens treatment aims to reduce dependence on glasses at distance, intermediate and near. The right lens for you is determined by detailed measurements and a doctor's examination.",
+      cta: "Book an Appointment",
       stats: [
         { value: "10+", label: "Years Experience" },
         { value: "15min", label: "Surgery Time" },
-        { value: "99%", label: "Success Rate" }
+        { value: "SGK", label: "Contracted" }
       ]
     },
     benefits: {
@@ -340,7 +340,7 @@ export default function SmartLensesPage() {
                        <CheckCircle2 className="w-6 h-6 text-[#dfa932]" /> {locale === 'tr' ? '10+ Yıllık Tecrübeli Uzman Kadro' : 'Board Certified Expert Surgeons'}
                      </li>
                      <li className="flex items-center gap-3 text-[#162f5d] font-semibold">
-                       <CheckCircle2 className="w-6 h-6 text-[#dfa932]" /> {locale === 'tr' ? 'Ağrısız ve Dikişsiz Operasyon' : 'Painless and Seamless Operation'}
+                       <CheckCircle2 className="w-6 h-6 text-[#dfa932]" /> {locale === 'tr' ? 'Damla Anestezi ve Dikişsiz Teknik' : 'Drop Anaesthesia and Sutureless Technique'}
                      </li>
                    </ul>
 

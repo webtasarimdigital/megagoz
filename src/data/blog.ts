@@ -38,7 +38,7 @@ const EYE_TR: RawPost[] = [
         <p>Lazer göz ameliyatı, halk arasındaki yaygın adıyla "göz çizdirme" operasyonu, tıp dünyasındaki adıyla refraktif cerrahi, miyop, hipermetrop ve astigmat gibi kırma kusurlarını kalıcı olarak düzeltmek amacıyla uygulanan son derece güvenli ve teknolojik bir işlemdir.</p>
         <br/>
         <h3>Lazer Göz Ameliyatı Nasıl Uygulanır?</h3>
-        <p>Gelişen tıp teknolojisi sayesinde lazer işlemleri artık saniyeler içinde, tamamen ağrısız ve bıçaksız yöntemlerle tamamlanmaktadır. Korneanın (gözün en önündeki saydam tabaka) yeniden şekillendirilmesi esasına dayanan bu tedaviler, hastanın göz yapısına, kornea kalınlığına ve göz numarasına göre özel olarak seçilir. En yaygın kullanılan teknikler şunlardır:</p>
+        <p>Gelişen tıp teknolojisi sayesinde lazer işlemleri artık saniyeler içinde, damla anestezi altında ve bıçaksız yöntemlerle tamamlanmaktadır. Korneanın (gözün en önündeki saydam tabaka) yeniden şekillendirilmesi esasına dayanan bu tedaviler, hastanın göz yapısına, kornea kalınlığına ve göz numarasına göre özel olarak seçilir. En yaygın kullanılan teknikler şunlardır:</p>
         <ul>
           <li><strong>No-Touch (Göze Dokunulmadan):</strong> Göze herhangi bir cihaz teması olmadan, lazer ışınlarının uzaktan korneayı şekillendirmesi prensibine dayanır. İnce kornealı hastalarda oldukça güvenlidir.</li>
           <li><strong>Femto-LASIK:</strong> Bıçaksız lazer olarak da bilinir. Kapakçık (flep) oluşturma işlemi tamamen bilgisayar kontrollü femtosaniye lazer ile yapılır ve ardından kırma kusuru excimer lazer ile düzeltilir. İyileşme süreci birkaç saat ile sınırlıdır.</li>
@@ -48,9 +48,9 @@ const EYE_TR: RawPost[] = [
         <h3>Avantajları Nelerdir? Neden Lazer Olmalıyım?</h3>
         <ul>
           <li><strong>Hızlı İyileşme:</strong> İşlemden hemen sonra görüşte belirgin bir netleşme başlar. LASIK ve SMILE tekniklerinde hastalar ertesi gün işlerine ve günlük yaşamlarına dönebilir.</li>
-          <li><strong>Ağrısız Süreç:</strong> Sadece anestezik (uyuşturucu) göz damlası kullanılarak yapıldığından herhangi bir ağrı, sızı veya iğne hissi yaşanmaz.</li>
-          <li><strong>Kalıcı Çözüm:</strong> Gözlük ve kontakt lens bağımlılığından ömür boyu kurtulma imkanı sunar. Kontakt lens kullanımından doğabilecek enfeksiyon risklerini ortadan kaldırır.</li>
-          <li><strong>Uzun Vadeli Ekonomik Katkı:</strong> Her yıl değişen gözlük camları, çerçeveler ve lens solüsyonlarına harcanan ömür boyu maliyetler düşünüldüğünde, lazer tedavisi tek seferlik ve çok daha mantıklı bir yatırımdır.</li>
+          <li><strong>Konforlu Süreç:</strong> Sadece anestezik (uyuşturucu) göz damlası kullanılarak yapıldığından herhangi bir ağrı, sızı veya iğne hissi yaşanmaz.</li>
+          <li><strong>Uzun Vadeli Fayda:</strong> Uygun hastalarda gözlük ve kontakt lens bağımlılığını azaltmayı hedefler. Kontakt lens kullanımından doğabilecek enfeksiyon risklerini azaltır.</li>
+          <li><strong>Uzun Vadeli Ekonomik Katkı:</strong> Her yıl değişen gözlük camları, çerçeveler ve lens solüsyonlarına yıllar boyunca harcanan maliyetler düşünüldüğünde, lazer tedavisi tek seferlik ve çok daha mantıklı bir yatırımdır.</li>
         </ul>
         <br/>
         <p>Uzman hekimlerimiz tarafından 3 boyutlu topografi cihazlarıyla yapılacak detaylı bir göz taraması sonrasında, gözünüzün lazer cerrahisine uygun olup olmadığı kesin olarak belirlenmektedir. Gözlüklerinizden kurtulmak ve özgürce spora, denize girmek, sabah uyandığınızda dünyayı net görmek için kliniğimizden detaylı randevu alabilirsiniz.</p>
@@ -98,7 +98,7 @@ const EYE_TR: RawPost[] = [
       title: "Katarakt Belirtileri ve Modern Tedavisi",
       slug: "katarakt-belirtileri-ve-tedavisi",
       excerpt: "Yaşa bağlı görme kayıplarının en sık nedeni olan kataraktın dikişsiz fako cerrahisi ile çok kısa sürede tedavisi.",
-      content: "<p>Katarakt, gözün içinde bulunan ve görmemizi sağlayan doğal merceğin zamanla saydamlığını kaybederek buzlu cam arkasından bakıyormuş hissiyatı yaratmasıdır. Yaşlılık en sık görülen neden olsa da, travma, yoğun ultraviyole ışık ve diyabetik rahatsızlıklar da süreci hızlandırabilir.</p><br/><p>Kataraktın ilaçla veya gözlükle geçici bir tedavisi yoktur, tek ve kesin çözüm cerrahidir. Kliniğimizde uyguladığımız yüksek teknoloji FAKO (Fakoemülsifikasyon) yöntemi ile iğnesiz, dikişsiz ve ağrısız bir cerrahi sunulmaktadır. Operasyon ortalama 10 dakika sürer. Hastaların göz içine yerleştirilen <strong>premium göz içi mercekler</strong> sayesinde katarakttan kurtulmakla kalınmaz, aynı zamanda astigmat, miyop gibi diğer göz kırma problemleri de sıfırlanabilmektedir.</p>",
+      content: "<p>Katarakt, gözün içinde bulunan ve görmemizi sağlayan doğal merceğin zamanla saydamlığını kaybederek buzlu cam arkasından bakıyormuş hissiyatı yaratmasıdır. Yaşlılık en sık görülen neden olsa da, travma, yoğun ultraviyole ışık ve diyabetik rahatsızlıklar da süreci hızlandırabilir.</p><br/><p>Kataraktın ilaçla veya gözlükle geçici bir tedavisi yoktur, tedavisi cerrahidir. Kliniğimizde uyguladığımız yüksek teknoloji FAKO (Fakoemülsifikasyon) yöntemi ile damla anestezi ile, genellikle dikiş gerektirmeyen bir cerrahi sunulmaktadır. Operasyon ortalama 10 dakika sürer. Hastaların göz içine yerleştirilen <strong>premium göz içi mercekler</strong> sayesinde katarakttan kurtulmakla kalınmaz, aynı zamanda astigmat, miyop gibi diğer göz kırma problemleri de sıfırlanabilmektedir.</p>",
       date: "28 Mart 2026",
       image: "/images/megagoz-tedavi-sonrasi.webp"
     },
@@ -131,7 +131,7 @@ const EYE_TR: RawPost[] = [
           <li>Sürekli karanlık ortamlarda ve gece uzun yol şoförlüğü yapan meslek grupları (Işık yansımaları ihtimaline karşı).</li>
         </ul>
         <br/>
-        <p>Hayat kalitenizi baştan aşağı değiştirecek olan bu operasyondan önce, kliniğimizde dünyanın en gelişmiş ölçüm cihazlarıyla göz topografiniz, endotel sayımınız ve optik biyometrileriniz detaylı bir şekilde analiz edilir. Uzman cerrahlarımız size göz yapınız için en kusursuz lens türünü önerecektir.</p>
+        <p>Hayat kalitenizi baştan aşağı değiştirecek olan bu operasyondan önce, kliniğimizde gelişmiş ölçüm cihazlarıyla göz topografiniz, endotel sayımınız ve optik biyometrileriniz detaylı bir şekilde analiz edilir. Uzman cerrahlarımız size göz yapınız için en kusursuz lens türünü önerecektir.</p>
       `,
       date: "15 Mart 2026",
       image: "/images/blog_smart_lens.webp"
@@ -148,7 +148,7 @@ const EYE_EN: RawPost[] = [
          <p>Laser eye surgery, widely known as "eye scratching" among the public and refractive surgery in the medical world, is a highly safe and technological procedure applied to permanently correct refractive errors such as myopia, hypermetropia, and astigmatism.</p>
          <br/>
          <h3>How is Laser Eye Surgery Applied?</h3>
-         <p>Thanks to developing medical technology, laser procedures are now completed in seconds using entirely painless and bladeless methods. These treatments, which are based on reshaping the cornea (the transparent layer at the very front of the eye), are specifically chosen according to the patient's eye structure, corneal thickness, and eye prescription. The most commonly used techniques are:</p>
+         <p>Thanks to developing medical technology, laser procedures are now completed in seconds under drop anaesthesia using bladeless methods. These treatments, which are based on reshaping the cornea (the transparent layer at the very front of the eye), are specifically chosen according to the patient's eye structure, corneal thickness, and eye prescription. The most commonly used techniques are:</p>
          <ul>
            <li><strong>No-Touch:</strong> Based on the principle of reshaping the cornea remotely with laser beams without any device contact touching the eye. It is very safe for patients with thin corneas.</li>
            <li><strong>Femto-LASIK:</strong> Also known as bladeless laser. The flap creation process is entirely computer-controlled with a femtosecond laser, and then the refractive error is corrected with an excimer laser. The healing process is limited to a few hours.</li>
@@ -158,9 +158,9 @@ const EYE_EN: RawPost[] = [
          <h3>What are the Advantages? Why Should I Have Laser?</h3>
          <ul>
            <li><strong>Quick Recovery:</strong> A significant clearing in vision begins immediately after the procedure. In LASIK and SMILE techniques, patients can return to their daily lives the very next day.</li>
-           <li><strong>Painless Process:</strong> Since it is performed using only anesthetic eye drops, no pain, ache, or needle sensation is experienced.</li>
-           <li><strong>Permanent Solution:</strong> Offers the opportunity to get rid of glasses and contact lens dependence for a lifetime. It eliminates infection risks that may arise from contact lens use.</li>
-           <li><strong>Long-Term Economic Contribution:</strong> Considering the lifetime costs spent on changing eyeglass lenses, frames, and lens solutions every year, laser treatment is a one-time and much more logical investment.</li>
+           <li><strong>Comfortable Process:</strong> Since it is performed using only anesthetic eye drops, no pain, ache, or needle sensation is experienced.</li>
+           <li><strong>Long-term Benefit:</strong> In suitable patients, aims to reduce dependence on glasses and contact lenses, and the infection risks that may arise from contact lens use.</li>
+           <li><strong>Long-Term Economic Contribution:</strong> Considering the costs spent over the years on changing eyeglass lenses, frames, and lens solutions every year, laser treatment is a one-time and much more logical investment.</li>
          </ul>
          <br/>
          <p>After a detailed eye scan to be performed by our expert physicians with 3D topography devices, whether your eye is suitable for laser surgery is definitively determined. You can book a detailed appointment at our clinic to get rid of your glasses, engage in sports freely, swim, and see the world clearly when you wake up in the morning.</p>
@@ -208,7 +208,7 @@ const EYE_EN: RawPost[] = [
       title: "Cataract Symptoms and Modern Treatment",
       slug: "cataract-symptoms-and-treatment",
       excerpt: "The most frequent cause of age-related vision loss, treated in a very short time with seamless phaco surgery.",
-      content: "<p>Cataract is the condition where the natural lens inside the eye, which allows us to see, loses its transparency over time, creating a feeling of looking through frosted glass. Although aging is the most common cause, trauma, intense ultraviolet light, and diabetic disorders can also accelerate the process.</p><br/><p>There is no temporary treatment for cataract with medication or glasses; the only and definitive solution is surgery. With the high-tech PHACO (Phacoemulsification) method applied in our clinic, a needle-free, seamless, and painless surgery is offered. The operation takes an average of 10 minutes. Thanks to the <strong>premium intraocular lenses</strong> placed inside the patient's eyes, not only is the cataract cured, but other refractive errors such as astigmatism and myopia can also be reduced to zero.</p>",
+      content: "<p>Cataract is the condition where the natural lens inside the eye, which allows us to see, loses its transparency over time, creating a feeling of looking through frosted glass. Although aging is the most common cause, trauma, intense ultraviolet light, and diabetic disorders can also accelerate the process.</p><br/><p>There is no temporary treatment for cataract with medication or glasses; the only and definitive solution is surgery. With the high-tech PHACO (Phacoemulsification) method applied in our clinic, surgery is performed under drop anaesthesia, usually without stitches. The operation takes an average of 10 minutes. Thanks to the <strong>premium intraocular lenses</strong> placed inside the patient's eyes, not only is the cataract cured, but other refractive errors such as astigmatism and myopia can also be reduced to zero.</p>",
       date: "March 28, 2026",
       image: "/images/megagoz-tedavi-sonrasi.webp"
     },
@@ -241,7 +241,7 @@ const EYE_EN: RawPost[] = [
           <li>Occupational groups such as long-haul truck drivers who constantly work in dark environments and at night (against the possibility of light reflections).</li>
         </ul>
         <br/>
-        <p>Prior to this operation, which will radically transform your quality of life from top to bottom, your eye topography, endothelial cell count, and optical biometrics are scrutinized in detail with the world's most advanced measurement devices in our clinic. Our expert surgeons will recommend the most flawless lens type for your eye structure.</p>
+        <p>Prior to this operation, which will radically transform your quality of life from top to bottom, your eye topography, endothelial cell count, and optical biometrics are scrutinized in detail with advanced measurement devices in our clinic. Our expert surgeons will recommend the most flawless lens type for your eye structure.</p>
       `,
       date: "March 15, 2026",
       image: "/images/blog_smart_lens.webp"

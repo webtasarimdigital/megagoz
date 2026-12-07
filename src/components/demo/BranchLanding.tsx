@@ -11,6 +11,7 @@ import BranchSliderHero from "./BranchSliderHero";
 import { BranchIntro, BranchServices, BranchProcess, BranchHighlights } from "./BranchHome";
 import TechnologySection from "@/components/TechnologySection";
 import BlogSection from "@/components/BlogSection";
+import BranchGuide from "./BranchGuide";
 import VideoSection from "@/components/VideoSection";
 
 // Dört branş (Göz dahil) aynı şablonu kullanır: aynı site, farklı hizmet.
@@ -48,6 +49,7 @@ export default function BranchLanding({ id, locale }: { id: BranchId; locale: st
       <BranchServices branch={b} />
       <BranchProcess branch={b} />
       <BranchHighlights branch={b} />
+      <BranchGuide id={b.id} locale={locale} accent={b.accent} />
       {/* Göz: mevcut ana sayfadaki "Lazer Parkuru" teknoloji bölümü */}
       {eye && <TechnologySection />}
       <BranchAppointmentForm defaultBranch={b.id} source={`${getBranch(id, "tr")!.name} Branşı Randevu Formu`} />

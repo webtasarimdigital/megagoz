@@ -138,7 +138,7 @@ export default function TreatmentDetailPage({ params }: { params: Promise<{ loca
                      <div className="flex gap-4">
                         <div className="w-12 h-12 rounded-full border-2 border-[#ecbb3f] flex items-center justify-center shrink-0 font-black text-[#ecbb3f]">2</div>
                         <div>
-                           <h4 className="font-bold text-lg mb-2">{locale === 'en' ? 'Painless Application' : 'Ağrısız Uygulama'}</h4>
+                           <h4 className="font-bold text-lg mb-2">{locale === 'en' ? 'Drop Anaesthesia' : 'Damla Anestezi'}</h4>
                            <p className="text-gray-400">
                               {locale === 'en'
                                 ? 'With the help of drop anesthesia, high-tech computer-controlled laser-assisted procedures are performed without touching the eye.'
@@ -211,7 +211,7 @@ export default function TreatmentDetailPage({ params }: { params: Promise<{ loca
                   
                   {/* Contact Widget */}
                   <div className="bg-[#ecbb3f] rounded-3xl p-8 shadow-xl text-[#162f5d]">
-                     <h3 className="text-2xl font-black mb-4">{locale === 'en' ? 'Free Consultation' : 'Ücretsiz Ön Görüşme'}</h3>
+                     <h3 className="text-2xl font-black mb-4">{locale === 'en' ? 'Consultation Request' : 'Ön Görüşme Talebi'}</h3>
                      <p className="font-bold text-[#162f5d]/80 mb-6">
                         {locale === 'en' 
                           ? 'Create an appointment now for detailed information and eligibility analysis about the treatment.' 
@@ -238,8 +238,8 @@ export default function TreatmentDetailPage({ params }: { params: Promise<{ loca
                      <h4 className="font-black text-[#162f5d] mb-6 border-b pb-4">{locale === 'en' ? 'Why Megagöz?' : 'Neden Megagöz?'}</h4>
                      <ul className="space-y-4">
                         {(locale === 'en' 
-                           ? ["Personalized Treatment", "FDA Approved Technology", "Zero Pain", "Guaranteed Results"]
-                           : ["Kişiye Özel Tedavi", "FDA Onaylı Teknoloji", "Sıfır Ağrı ve Acı", "Garantili Sonuçlar"]
+                           ? ["Personalized Treatment", "Detailed Pre-op Assessment", "Specialist Doctor Follow-up", "Modern Equipment"]
+                           : ["Kişiye Özel Tedavi", "Detaylı Ön Değerlendirme", "Uzman Hekim Takibi", "Modern Cihaz Altyapısı"]
                         ).map((item, idx) => (
                            <li key={idx} className="flex items-center gap-3">
                               <CheckCircle2 size={18} className="text-[#ecbb3f]" />
