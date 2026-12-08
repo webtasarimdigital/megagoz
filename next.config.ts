@@ -17,6 +17,9 @@ const nextConfig = {
       { source: "/en/demo/yapi", destination: "/en" },
       { source: "/tr/demo", destination: "/" },
       { source: "/tr/demo/:path*", destination: "/demo/:path*" },
+      // Hekim adı düzeltmesi: eski profil adresi
+      { source: "/doktorlar/esra-bulu-kizilay", destination: "/doktorlar/esra-bulut-kizilay" },
+      { source: "/en/doctors/esra-bulu-kizilay", destination: "/en/doctors/esra-bulut-kizilay" },
     ];
     for (const [tr, enSlug] of Object.entries(en)) {
       rules.push({ source: `/demo/${tr}`, destination: `/${tr}` });
